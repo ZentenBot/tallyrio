@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, X, Globe, ShieldCheck } from "lucide-react";
+import { Menu, X, Globe, ShieldCheck, Home } from "lucide-react";
 import { useI18n } from "@/context/I18nContext";
 
 export default function Navbar() {
@@ -111,6 +111,18 @@ export default function Navbar() {
       {open && (
         <div className="border-t border-white/10 bg-[#1c242d] px-4 py-3 lg:hidden">
           <div className="flex flex-col gap-1">
+            <Link
+              href={lang === "fr" ? "/fr" : "/"}
+              onClick={() => setOpen(false)}
+              className={`flex items-center gap-2 rounded px-3 py-2 text-sm font-bold transition ${
+                pathname === "/" || pathname === "/fr"
+                  ? "bg-[#1b809e] text-white"
+                  : "bg-white/5 text-white hover:bg-white/10 hover:text-[#f2690d]"
+              }`}
+            >
+              <Home className="h-4 w-4 text-[#f2690d]" />
+              {lang === "fr" ? "Accueil (Home)" : "Home"}
+            </Link>
             {navLinks.map((item) => (
               <Link
                 key={item.href}
