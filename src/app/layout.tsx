@@ -5,6 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { I18nProvider } from "@/context/I18nContext";
+import EmbedModeWatcher from "@/components/EmbedModeWatcher";
 
 const roboto = Roboto({
   subsets: ["latin"],
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         )}
       </head>
       <body className="min-h-screen flex flex-col bg-white text-[#2c3e50]">
+        <EmbedModeWatcher />
         <I18nProvider>
           <Navbar />
           <main className="flex-1">{children}</main>

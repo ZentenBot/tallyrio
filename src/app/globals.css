@@ -36,6 +36,13 @@ input[type="range"] {
   accent-color: #1b809e;
 }
 
+/* Clean ?embed=1 iframe mode for blogger embeds */
+html.is-embed header,
+html.is-embed footer,
+html.is-embed .embed-hide {
+  display: none !important;
+}
+
 @media print {
   .no-print {
     display: none !important;

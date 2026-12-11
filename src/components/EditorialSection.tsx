@@ -62,7 +62,7 @@ export default function EditorialSection({
   const related = CALCULATOR_CATALOG.filter((c) => c.category !== category).slice(0, 3);
 
   return (
-    <section className="mt-10 space-y-8">
+    <section className="embed-hide mt-10 space-y-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

@@ -60,8 +60,8 @@ export default function CalculatorToolbar({
     setTimeout(() => setSavedToast(false), 1800);
   };
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tallyrio.com";
-  const embedSnippet = `<iframe src="${siteUrl}${embedPath}" width="100%" height="780" style="border:1px solid #e2e8f0;border-radius:12px;" loading="lazy" title="${calculatorTitle} - TallyRio"></iframe>\n<p style="font-size:12px;color:#64748b;">Powered by <a href="${siteUrl}${embedPath}" target="_blank" rel="noopener">TallyRio.com</a></p>`;
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tallyrio.com";
+  const embedSnippet = `<iframe src="${siteUrl}${embedPath}?embed=1" width="100%" height="760" style="border:1px solid #dee2e6;border-radius:10px;" loading="lazy" title="${calculatorTitle} - TallyRio"></iframe>\n<p style="font-size:12px;color:#5a6272;">Powered by <a href="${siteUrl}${embedPath}" target="_blank" rel="noopener">TallyRio.com</a></p>`;
 
   return (
     <>
