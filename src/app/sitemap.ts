@@ -36,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const guidePages: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/guides`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     ...EDITORIAL_GUIDES.map((g) => ({
       url: `${baseUrl}/guides/${g.slug}`,

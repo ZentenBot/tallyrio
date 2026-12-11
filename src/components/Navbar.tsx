@@ -19,7 +19,7 @@ export default function Navbar() {
     { href: "/green", label: t("cat_green") },
     { href: "/ai-cost", label: t("cat_ai") },
     { href: "/creator", label: t("cat_creator") },
-    { href: "/guides", label: "Guides" },
+    { href: "/blog", label: "Blog" },
   ];
 
   return (
