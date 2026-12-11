@@ -307,6 +307,210 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
       },
     ],
   },
+  {
+    slug: "us-w2-salary-401k-paycheck-guide-2026",
+    title: "2026 US W-2 Paycheck & 401(k) Tax Guide: Maximize Your Take-Home Salary",
+    description:
+      "Learn how pre-tax 401(k) contributions, HSA/health deductions, FICA limits, and state income taxes shape your real biweekly US paycheck.",
+    category: "US Salary & Paycheck",
+    regionTag: "🇺🇸 United States",
+    readTime: "6 min read",
+    updatedAt: "December 2026",
+    ctaLabel: "Open US Salary Calculator",
+    ctaHref: "/us-salary",
+    keyTakeaways: [
+      "Traditional 401(k) contributions reduce your Federal and State taxable income dollar-for-dollar up to $23,500/year.",
+      "W-2 employees pay 6.2% Social Security tax only up to the annual wage cap ($176,100), after which every extra paycheck jumps by 6.2%.",
+      "Pre-tax Section 125 health insurance and HSA deductions save you both Federal/State income tax AND 7.65% FICA tax.",
+    ],
+    sections: [
+      {
+        heading: "1. What Comes Out of a Standard US W-2 Paycheck?",
+        paragraphs: [
+          "Many salaried workers are surprised when a $100,000 job offer turns into ~$5,800–$6,400 per month in take-home cash. Every W-2 paycheck has four core deduction layers: Pre-Tax Benefits (401k, Medical, HSA), Federal Income Tax Withholding, FICA Taxes (6.2% Social Security + 1.45% Medicare), and State/Local Income Tax.",
+        ],
+      },
+      {
+        heading: "2. How 401(k) & HSA Contributions Lower Your Tax Bracket",
+        paragraphs: [
+          "If you are in the 22% Federal bracket plus a 6% state bracket, contributing $10,000 into a Traditional 401(k) saves roughly $2,800 in taxes immediately — meaning your net paycheck only drops by ~$7,200 while $10,000 compounds for retirement (plus any employer match).",
+        ],
+        bullets: [
+          "Always contribute at least enough to capture 100% of your employer's 401(k) match (instant 100% return).",
+          "Pair a High-Deductible Health Plan with an HSA for triple-tax-advantaged medical savings.",
+          "Check your W-4 withholding whenever you receive a large bonus or switch to a no-income-tax state.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "us-solar-panel-roi-30-percent-itc-guide",
+    title: "US Home Solar Panel ROI & 30% Federal Tax Credit (ITC) Guide (2026)",
+    description:
+      "Calculate real solar payback periods across US states using utility kWh rates, peak sun hours, state solar incentives, and the 30% Federal ITC.",
+    category: "EV & Solar ROI",
+    regionTag: "🇺🇸 United States",
+    readTime: "5 min read",
+    updatedAt: "December 2026",
+    ctaLabel: "Open Solar ROI Calculator",
+    ctaHref: "/green",
+    keyTakeaways: [
+      "The 30% Federal Residential Clean Energy Credit reduces a $20,000 solar installation to $14,000 before state rebates.",
+      "Homeowners in high-electricity states (California, Hawaii, Massachusetts, Connecticut, New York) typically hit payback in 4.5–6.5 years.",
+      "Cash purchases generate the highest 25-year ROI, while high-dealer-fee solar loans can double your break-even timeline.",
+    ],
+    sections: [
+      {
+        heading: "1. Why Utility Rates Matter More Than Sunshine",
+        paragraphs: [
+          "A common myth is that solar only makes sense in Arizona or Texas. In reality, states with moderate sunshine but high utility rates (like New York at 23¢+/kWh or Massachusetts at 29¢+/kWh) often achieve faster solar payback than sunny states with cheap 11¢/kWh grid power.",
+        ],
+      },
+      {
+        heading: "2. Watch Out for Dealer Fees on Low-APR Solar Loans",
+        paragraphs: [
+          "When comparing solar quotes, always ask for the 'Cash Price per Watt' ($2.50–$3.10/W is competitive in most US markets). Many 3.99% solar loans hide a 20%–30% dealer fee inside the principal balance, which wipes out your 30% Federal tax credit.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ev-vs-gas-5-year-cost-comparison-us",
+    title: "EV vs Gas Cars in 2026: True 5-Year Cost of Ownership by US State",
+    description:
+      "Compare home EV charging vs gasoline fuel costs, maintenance savings, and break-even mileage across all 50 US states.",
+    category: "EV & Solar ROI",
+    regionTag: "🇺🇸 United States",
+    readTime: "5 min read",
+    updatedAt: "December 2026",
+    ctaLabel: "Open EV vs Gas Calculator",
+    ctaHref: "/green",
+    keyTakeaways: [
+      "Charging an EV at home costs roughly $0.04–$0.09 per mile in most US states compared to $0.12–$0.18 per mile for a 28 MPG gas car.",
+      "Drivers commuting 12,000–18,000+ miles per year recover a $4,500 EV upfront price premium in under 3 years.",
+      "EVs eliminate oil changes, spark plugs, belts, and reduce brake pad wear through regenerative braking.",
+    ],
+    sections: [
+      {
+        heading: "1. Home Level-2 Charging vs Public Fast Charging",
+        paragraphs: [
+          "The biggest factor in EV economics is home charging. Charging overnight on residential off-peak utility rates ($0.10–$0.18/kWh) makes EVs dramatically cheaper than gas. Relying exclusively on public DC fast chargers ($0.45–$0.60/kWh) narrows the fuel savings substantially.",
+        ],
+      },
+      {
+        heading: "2. Best US States for EV Savings",
+        paragraphs: [
+          "States with low electricity rates and high gas prices — such as Washington (11.8¢/kWh vs $4.35/gal gas), Oregon, Nevada, and Idaho — deliver the largest 5-year EV total cost of ownership advantage.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "youtube-tiktok-creator-rpm-sponsorship-guide-2026",
+    title: "Creator Monetization Guide (2026): Real YouTube RPM, Brand Sponsorship Pricing & Taxes",
+    description:
+      "See real Tier-1 YouTube, Shorts, TikTok, and Substack RPM ranges by niche, how to price brand integrations, and how much tax creators must reserve.",
+    category: "Creator Earnings",
+    regionTag: "🌎 US & Global",
+    readTime: "6 min read",
+    updatedAt: "December 2026",
+    ctaLabel: "Open Creator Earnings Calculator",
+    ctaHref: "/creator",
+    keyTakeaways: [
+      "Finance, B2B SaaS, and Tech YouTube channels earn $12–$25+ RPM in Tier-1 countries, while Gaming/Entertainment averages $2–$5 RPM.",
+      "Dedicated brand sponsorships typically generate 2x–4x more revenue than AdSense alone for channels with targeted audiences.",
+      "Creator income is treated as self-employment income — always reserve 25%–35% for quarterly taxes and deduct gear, editors, and software.",
+    ],
+    sections: [
+      {
+        heading: "1. Tier-1 RPM Benchmarks by Content Niche",
+        paragraphs: [
+          "RPM (Revenue Per Mille) measures what you actually keep per 1,000 views after YouTube's 45% cut. Audience geography and niche advertiser demand drive 90% of RPM differences:",
+        ],
+        table: {
+          headers: ["Content Niche", "Typical US/UK/CA Long-Form RPM", "Sponsor Rate / 1k Avg Views"],
+          rows: [
+            ["Personal Finance & Investing", "$14 – $28", "$35 – $55"],
+            ["Tech, AI & B2B SaaS", "$10 – $20", "$30 – $45"],
+            ["Business & E-Commerce", "$9 – $18", "$25 – $40"],
+            ["Education & Career", "$6 – $12", "$18 – $28"],
+            ["Gaming & Entertainment", "$2 – $5", "$8 – $15"],
+          ],
+        },
+      },
+      {
+        heading: "2. Pricing Brand Deals Without Undercharging",
+        paragraphs: [
+          "Never quote a flat fee based solely on subscriber count. Brands pay for consistent 30-day average views and audience buying power. A 25,000-subscriber finance channel averaging 15,000 views per video can routinely command $500–$850 per 60-second mid-roll integration.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "etsy-vs-tiktok-shop-vs-ebay-seller-fees-2026",
+    title: "Etsy vs TikTok Shop vs eBay in 2026: Complete Seller Fee & Margin Comparison",
+    description:
+      "Compare exact US marketplace referral fees, payment charges, listing fees, and net margin per order across Etsy, TikTok Shop, and eBay.",
+    category: "E-Commerce & Fees",
+    regionTag: "🇺🇸 United States",
+    readTime: "5 min read",
+    updatedAt: "December 2026",
+    ctaLabel: "Open E-Commerce Fee Calculator",
+    ctaHref: "/ecommerce",
+    keyTakeaways: [
+      "TikTok Shop's 8% US referral fee is lower than eBay (13.25%) and Amazon (15%), though creator affiliate commissions (10%–20%) must be factored into your CPA.",
+      "Etsy combines a 6.5% transaction fee, 3% + $0.25 Etsy Payments fee, and $0.20 listing fee — roughly ~10.5%–11.5% on a $35 order.",
+      "Always calculate net profit after shipping, packaging, returns, and ad spend before launching a SKU.",
+    ],
+    sections: [
+      {
+        heading: "1. Hidden Fees That Shrink Seller Margins",
+        paragraphs: [
+          "Beyond headline referral percentages, watch out for Offsite Ads fees on Etsy (12%–15% when an order comes from Etsy's external ads), Promoted Listings on eBay, and sample seeding costs on TikTok Shop.",
+        ],
+      },
+      {
+        heading: "2. Which Channel Wins for Your Product Price Point?",
+        paragraphs: [
+          "Under $20 items suffer heavily from fixed per-order fees ($0.30–$0.49) and shipping costs. Bundling products into $35–$65 kits instantly boosts your net profit margin by 8%–14% across Etsy, TikTok Shop, and Shopify.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "freelance-tax-comparison-us-uk-canada-australia",
+    title: "Freelance Tax Comparison: US vs UK vs Canada vs Australia (Where Do You Keep Most?)",
+    description:
+      "Side-by-side comparison of effective freelance tax rates, social security/NI/CPP/Super rules, and net take-home pay across the US, UK, Canada, and Australia.",
+    category: "Global Tax Comparison",
+    regionTag: "🌎 US · UK · CA · AU",
+    readTime: "6 min read",
+    updatedAt: "December 2026",
+    ctaLabel: "Compare US / UK / CA / AU Taxes",
+    ctaHref: "/global/canada",
+    keyTakeaways: [
+      "At $100,000 USD equivalent net profit, 0%-tax US states (Texas, Florida, Washington) typically yield the highest immediate cash take-home, though healthcare must be funded privately.",
+      "The UK, Canada, and Australia include universal public healthcare within their tax/NI/Medicare systems, offsetting slightly higher effective marginal rates.",
+      "Incorporating (US S-Corp, UK Ltd Company, Canadian CCPC) often becomes tax-efficient once annual net profit crosses $100,000+.",
+    ],
+    sections: [
+      {
+        heading: "1. Key Structural Differences Across Tier-1 Countries",
+        paragraphs: [
+          "Remote consultants and digital nomads frequently compare net pay across the four largest English-speaking markets. Each country structures self-employed social contributions differently:",
+        ],
+        table: {
+          headers: ["Country", "Core Self-Employed Tax Form", "Social / Pension Contribution", "Public Healthcare"],
+          rows: [
+            ["🇺🇸 United States", "1099-NEC + Schedule C", "15.3% SE Tax (SS + Medicare)", "Private / ACA"],
+            ["🇬🇧 United Kingdom", "HMRC Self Assessment (SA100)", "Class 4 NI (6% / 2%)", "NHS Included"],
+            ["🇨🇦 Canada", "T4A + T2125 (CRA / RQ)", "Double CPP / QPP (~11.9%)", "Provincial Included"],
+            ["🇦🇺 Australia", "ABN Individual Return (ATO)", "Optional 11.5% Super", "Medicare (2% Levy)"],
+          ],
+        },
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): EditorialGuide | undefined {

@@ -38,7 +38,9 @@ export default function Footer() {
               <li><Link href="/global/uk" className="text-slate-300 hover:text-[#f2690d] transition">🇬🇧 UK Tax (£)</Link></li>
               <li><Link href="/global/canada" className="text-slate-300 hover:text-[#f2690d] transition">🇨🇦 Canada / QC</Link></li>
               <li><Link href="/global/australia" className="text-slate-300 hover:text-[#f2690d] transition">🇦🇺 Australia</Link></li>
-              <li><Link href="/tax" className="text-slate-300 hover:text-[#f2690d] transition">🇺🇸 USA (50 States)</Link></li>
+              <li><Link href="/us-salary" className="text-slate-300 hover:text-[#f2690d] transition">🇺🇸 US Salary</Link></li>
+              <li><Link href="/fr" className="text-slate-300 hover:text-[#f2690d] transition">🇫🇷 Français (FR)</Link></li>
+              <li><Link href="/fr/impot-canada" className="text-slate-300 hover:text-[#f2690d] transition">🇨🇦 Impôt Québec</Link></li>
               {featuredStates.map((st) => (
                 <li key={st.slug}>
                   <Link href={`/tax/${st.slug}`} className="text-slate-400 hover:text-[#f2690d] transition">

@@ -7,6 +7,13 @@ export const metadata: Metadata = {
   title: "E-Commerce Profit & Marketplace Fee Calculator (Amazon, Etsy, Shopify, TikTok)",
   description:
     "Calculate net profit per unit, profit margin, ROI, and break-even ROAS across Amazon FBA, Etsy, Shopify, TikTok Shop, eBay, Stripe, and PayPal with side-by-side comparison.",
+  alternates: {
+    canonical: "/ecommerce",
+    languages: {
+      en: "/ecommerce",
+      fr: "/fr/ecommerce",
+    },
+  },
 };
 
 export default function EcommercePage() {

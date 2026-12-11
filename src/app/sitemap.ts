@@ -45,5 +45,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  return [...corePages, ...globalPages, ...guidePages, ...statePages];
+  const frenchPages: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/fr`, lastModified: now, changeFrequency: "weekly", priority: 0.92 },
+    { url: `${baseUrl}/fr/impot-canada`, lastModified: now, changeFrequency: "weekly", priority: 0.92 },
+    { url: `${baseUrl}/fr/salaire-us`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/fr/ecommerce`, lastModified: now, changeFrequency: "weekly", priority: 0.88 },
+  ];
+
+  return [...corePages, ...globalPages, ...frenchPages, ...guidePages, ...statePages];
 }

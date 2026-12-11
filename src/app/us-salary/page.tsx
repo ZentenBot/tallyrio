@@ -7,6 +7,13 @@ export const metadata: Metadata = {
   title: "US Salary After Tax Calculator (2026 Paycheck, 401k & 50 States)",
   description:
     "Calculate your 2026 US take-home salary after Federal income tax, 6.2% Social Security, 1.45% Medicare, state tax, 401(k), and health insurance across all 50 US states.",
+  alternates: {
+    canonical: "/us-salary",
+    languages: {
+      en: "/us-salary",
+      fr: "/fr/salaire-us",
+    },
+  },
 };
 
 export default function UsSalaryPage() {
