@@ -41,6 +41,12 @@ export const metadata: Metadata = {
     description:
       "Instant side-by-side comparison calculators with live charts, PDF/CSV export, and zero data uploads.",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "TallyRio — Smart US & Global Tax, Salary & Business Calculators",
+    description:
+      "Free 100% private calculators for US W-2 & 1099 taxes, UK/CA/AU take-home pay, e-commerce margins, EV/Solar ROI & AI API costs.",
+  },
   robots: {
     index: true,
     follow: true,
