@@ -7,6 +7,7 @@ import { CALCULATOR_CATALOG, CATEGORIES, CategoryId } from "@/data/catalog";
 import { US_STATES } from "@/data/usStates";
 import { GLOBAL_COUNTRIES } from "@/data/globalCountries";
 import { EDITORIAL_GUIDES } from "@/data/guides";
+import { GUIDES_FR } from "@/data/guidesFr";
 import AdSlot from "@/components/AdSlot";
 import { useI18n } from "@/context/I18nContext";
 
@@ -109,7 +110,7 @@ export default function HomeHub() {
                   : "bg-[#eff3f7] text-[#5a6272] hover:text-[#2c3e50]"
               }`}
             >
-              {cat.label}
+              {cat.label && (lang === "fr" ? cat.labelFr : cat.label)}
             </button>
           ))}
         </div>
@@ -125,16 +126,18 @@ export default function HomeHub() {
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#1b809e]">
-                    {calc.categoryLabel}
+                    {lang === "fr" ? calc.categoryLabelFr : calc.categoryLabel}
                   </span>
                   <span className="rounded bg-[#eaf4fa] px-2 py-0.5 text-[11px] font-bold text-[#1b809e]">
                     {calc.badge}
                   </span>
                 </div>
                 <h2 className="mt-2.5 text-base font-bold text-[#2c3e50] group-hover:text-[#1b809e] transition">
-                  {calc.title}
+                  {lang === "fr" ? calc.titleFr : calc.title}
                 </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#5a6272]">{calc.shortDesc}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#5a6272]">
+                  {lang === "fr" ? calc.shortDescFr : calc.shortDesc}
+                </p>
                 <ul className="mt-3.5 space-y-1">
                   {calc.features.map((f) => (
                     <li key={f} className="flex items-center gap-1.5 text-xs font-medium text-[#2c3e50]">
@@ -220,17 +223,24 @@ export default function HomeHub() {
             </Link>
           </div>
           <div className="mt-4 grid gap-4 md:grid-cols-3">
-            {EDITORIAL_GUIDES.slice(0, 3).map((g) => (
-              <Link
-                key={g.slug}
-                href={`/guides/${g.slug}`}
-                className="rounded-lg border border-[#dee2e6] bg-[#f3f7fb] p-4 transition hover:border-[#1b809e] hover:bg-[#eaf4fa]"
-              >
-                <span className="text-[11px] font-bold text-[#1b809e]">{g.regionTag} &middot; {g.readTime}</span>
-                <h3 className="mt-1 line-clamp-2 text-sm font-bold text-[#2c3e50]">{g.title}</h3>
-                <p className="mt-1 line-clamp-2 text-xs text-[#5a6272]">{g.description}</p>
-              </Link>
-            ))}
+            {EDITORIAL_GUIDES.slice(0, 3).map((g) => {
+              const gFr = GUIDES_FR[g.slug];
+              return (
+                <Link
+                  key={g.slug}
+                  href={`/guides/${g.slug}`}
+                  className="rounded-lg border border-[#dee2e6] bg-[#f3f7fb] p-4 transition hover:border-[#1b809e] hover:bg-[#eaf4fa]"
+                >
+                  <span className="text-[11px] font-bold text-[#1b809e]">{g.regionTag} &middot; {g.readTime}</span>
+                  <h3 className="mt-1 line-clamp-2 text-sm font-bold text-[#2c3e50]">
+                    {lang === "fr" && gFr ? gFr.titleFr : g.title}
+                  </h3>
+                  <p className="mt-1 line-clamp-2 text-xs text-[#5a6272]">
+                    {lang === "fr" && gFr ? gFr.descriptionFr : g.description}
+                  </p>
+                </Link>
+              );
+            })}
           </div>
         </section>
 

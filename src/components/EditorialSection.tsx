@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { CALCULATOR_CATALOG, CategoryId } from "@/data/catalog";
+import { useI18n } from "@/context/I18nContext";
 
 export interface FaqItem {
   q: string;
@@ -26,6 +29,7 @@ export default function EditorialSection({
   workedExample,
   faqs,
 }: EditorialSectionProps) {
+  const { lang } = useI18n();
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tallyrio.com";
 
   const faqSchema = {
@@ -69,24 +73,26 @@ export default function EditorialSection({
       />
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="text-lg font-bold text-slate-900">How This Calculator Works (Formula &amp; Methodology)</h2>
-          <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-600">
+        <div className="sat-card p-6">
+          <h2 className="text-lg font-bold text-[#2c3e50]">
+            {lang === "fr" ? "Méthodologie & Formules" : "How This Calculator Works (Formula & Methodology)"}
+          </h2>
+          <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#5a6272]">
             {methodology.map((line, i) => (
               <li key={i} className="flex gap-2">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600" />
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1b809e]" />
                 <span>{line}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="text-lg font-bold text-slate-900">{workedExample.heading}</h2>
-          <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-600">
+        <div className="sat-card p-6">
+          <h2 className="text-lg font-bold text-[#2c3e50]">{workedExample.heading}</h2>
+          <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#5a6272]">
             {workedExample.points.map((pt, i) => (
               <li key={i} className="flex gap-2">
-                <span className="font-bold text-teal-700">{i + 1}.</span>
+                <span className="font-bold text-[#1b809e]">{i + 1}.</span>
                 <span>{pt}</span>
               </li>
             ))}
@@ -94,33 +100,43 @@ export default function EditorialSection({
         </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6">
-        <h2 className="text-lg font-bold text-slate-900">Frequently Asked Questions</h2>
-        <div className="mt-4 divide-y divide-slate-100">
+      <div className="sat-card p-6">
+        <h2 className="text-lg font-bold text-[#2c3e50]">
+          {lang === "fr" ? "Questions Fréquentes (FAQ)" : "Frequently Asked Questions"}
+        </h2>
+        <div className="mt-4 divide-y divide-[#eff3f7]">
           {faqs.map((faq, idx) => (
             <details key={idx} className="group py-3.5" open={idx === 0}>
-              <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-slate-900">
+              <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-[#2c3e50]">
                 <span>{faq.q}</span>
-                <span className="ml-4 text-slate-400 transition group-open:rotate-45">+</span>
+                <span className="ml-4 text-[#f2690d] transition group-open:rotate-45">+</span>
               </summary>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{faq.a}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#5a6272]">{faq.a}</p>
             </details>
           ))}
         </div>
       </div>
 
       <div className="no-print">
-        <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500">Explore More TallyRio Suites</h3>
+        <h3 className="text-sm font-bold uppercase tracking-wider text-[#5a6272]">
+          {lang === "fr" ? "Découvrir d'Autres Calculateurs TallyRio" : "Explore More TallyRio Suites"}
+        </h3>
         <div className="mt-3 grid gap-4 sm:grid-cols-3">
           {related.map((item) => (
             <Link
               key={item.id}
               href={item.href}
-              className="rounded-xl border border-slate-200 bg-white p-4 hover:border-teal-300 hover:shadow-sm transition"
+              className="sat-card p-4 hover:border-[#1b809e] transition"
             >
-              <span className="text-[11px] font-semibold text-teal-700">{item.categoryLabel}</span>
-              <h4 className="mt-1 text-sm font-bold text-slate-900">{item.title}</h4>
-              <p className="mt-1 line-clamp-2 text-xs text-slate-600">{item.shortDesc}</p>
+              <span className="text-[11px] font-bold text-[#1b809e]">
+                {lang === "fr" ? item.categoryLabelFr : item.categoryLabel}
+              </span>
+              <h4 className="mt-1 text-sm font-bold text-[#2c3e50]">
+                {lang === "fr" ? item.titleFr : item.title}
+              </h4>
+              <p className="mt-1 line-clamp-2 text-xs text-[#5a6272]">
+                {lang === "fr" ? item.shortDescFr : item.shortDesc}
+              </p>
             </Link>
           ))}
         </div>

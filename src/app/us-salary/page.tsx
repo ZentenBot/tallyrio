@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import UsSalaryCalculator from "@/components/calculators/UsSalaryCalculator";
 import AdSlot from "@/components/AdSlot";
 import EditorialSection from "@/components/EditorialSection";
+import PageHeader from "@/components/PageHeader";
 
 export const metadata: Metadata = {
   title: "US Salary After Tax Calculator (2026 Paycheck, 401k & 50 States)",
@@ -19,17 +20,14 @@ export const metadata: Metadata = {
 export default function UsSalaryPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mb-6">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#1b809e]">
-          US W-2 Paycheck &amp; Salary Suite
-        </span>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#2c3e50] sm:text-3xl">
-          US Salary After Tax Calculator (2026)
-        </h1>
-        <p className="mt-2 max-w-3xl text-sm text-[#5a6272]">
-          Enter your annual, monthly, biweekly, or hourly salary to calculate exact take-home pay after Federal tax, FICA (Social Security &amp; Medicare), state tax, 401(k) contributions, and health insurance.
-        </p>
-      </div>
+      <PageHeader
+        eyebrowEn="US W-2 Paycheck & Salary Suite"
+        eyebrowFr="Salaire & Fiche de Paie USA (W-2)"
+        titleEn="US Salary After Tax Calculator (2026)"
+        titleFr="Calculateur de Salaire Net USA (2026)"
+        descEn="Enter your annual, monthly, biweekly, or hourly salary to calculate exact take-home pay after Federal tax, FICA (Social Security & Medicare), state tax, 401(k) contributions, and health insurance."
+        descFr="Entrez votre salaire annuel, mensuel, bimensuel ou horaire pour calculer votre revenu net après impôts fédéraux, FICA, impôt d'État, 401(k) et mutuelle santé."
+      />
 
       <AdSlot slotId="us-salary-top" format="horizontal" />
       <UsSalaryCalculator />

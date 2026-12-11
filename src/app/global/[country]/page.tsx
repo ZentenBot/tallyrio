@@ -5,6 +5,7 @@ import { GLOBAL_COUNTRIES, getGlobalCountry } from "@/data/globalCountries";
 import GlobalTaxCalculator from "@/components/calculators/GlobalTaxCalculator";
 import AdSlot from "@/components/AdSlot";
 import EditorialSection from "@/components/EditorialSection";
+import PageHeader from "@/components/PageHeader";
 
 export function generateStaticParams() {
   return GLOBAL_COUNTRIES.map((c) => ({ country: c.slug }));
@@ -65,15 +66,14 @@ export default async function GlobalCountryPage({
         </div>
       </div>
 
-      <div className="mb-6">
-        <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
-          {cfg.taxYearLabel} &middot; {cfg.currencyCode}
-        </span>
-        <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-          {cfg.flag} {cfg.headline}
-        </h1>
-        <p className="mt-2 max-w-3xl text-sm text-slate-600">{cfg.shortDesc}</p>
-      </div>
+      <PageHeader
+        eyebrowEn={`${cfg.taxYearLabel} · ${cfg.currencyCode}`}
+        eyebrowFr={`${cfg.taxYearLabel} · ${cfg.currencyCode}`}
+        titleEn={`${cfg.flag} ${cfg.headline}`}
+        titleFr={`${cfg.flag} ${cfg.headlineFr}`}
+        descEn={cfg.shortDesc}
+        descFr={cfg.shortDescFr}
+      />
 
       <AdSlot slotId={`global-${cfg.slug}-top`} format="horizontal" />
       <GlobalTaxCalculator country={cfg} />

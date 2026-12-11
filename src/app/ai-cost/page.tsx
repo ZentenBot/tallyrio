@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import AiCostCalculator from "@/components/calculators/AiCostCalculator";
 import AdSlot from "@/components/AdSlot";
 import EditorialSection from "@/components/EditorialSection";
+import PageHeader from "@/components/PageHeader";
 
 export const metadata: Metadata = {
   title: "AI API Token Cost & Automation ROI Calculator (OpenAI, Gemini, Claude)",
@@ -12,15 +13,14 @@ export const metadata: Metadata = {
 export default function AiCostPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mb-6">
-        <span className="text-xs font-bold uppercase tracking-wider text-teal-700">AI &amp; SaaS Economics Suite</span>
-        <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-          AI API Token Cost &amp; Automation ROI Calculator
-        </h1>
-        <p className="mt-2 max-w-3xl text-sm text-slate-600">
-          Instantly compare monthly and yearly API bills across 8 leading LLMs and measure exact net ROI against manual contractor or team hours saved.
-        </p>
-      </div>
+      <PageHeader
+        eyebrowEn="AI & SaaS Economics Suite"
+        eyebrowFr="Économie IA & SaaS"
+        titleEn="AI API Token Cost & Automation ROI Calculator"
+        titleFr="Calculateur de Coût API IA & ROI d'Automatisation"
+        descEn="Instantly compare monthly and yearly API bills across 8 leading LLMs and measure exact net ROI against manual contractor or team hours saved."
+        descFr="Comparez instantanément vos factures API mensuelles et annuelles sur 8 modèles LLM (Gemini, GPT-4o, Claude, DeepSeek) et mesurez le ROI réel."
+      />
 
       <AdSlot slotId="ai-top" format="horizontal" />
       <AiCostCalculator />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import CreatorCalculator from "@/components/calculators/CreatorCalculator";
 import AdSlot from "@/components/AdSlot";
 import EditorialSection from "@/components/EditorialSection";
+import PageHeader from "@/components/PageHeader";
 
 export const metadata: Metadata = {
   title: "Creator Earnings, Sponsorship Rate & Net Tax Calculator (YouTube, TikTok, Substack)",
@@ -12,15 +13,14 @@ export const metadata: Metadata = {
 export default function CreatorPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mb-6">
-        <span className="text-xs font-bold uppercase tracking-wider text-teal-700">Creator Economy Suite</span>
-        <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-          Creator Earnings, Sponsor Rate &amp; Net Tax Calculator
-        </h1>
-        <p className="mt-2 max-w-3xl text-sm text-slate-600">
-          Model realistic Tier-1 AdSense/platform payouts, brand sponsorship pricing, and tax reserves across YouTube Long-Form, Shorts, TikTok, Instagram Reels, and Substack.
-        </p>
-      </div>
+      <PageHeader
+        eyebrowEn="Creator Economy Suite"
+        eyebrowFr="Économie des Créateurs"
+        titleEn="Creator Earnings, Sponsor Rate & Net Tax Calculator"
+        titleFr="Calculateur de Revenus Créateurs, Sponsors & Impôts"
+        descEn="Model realistic Tier-1 AdSense/platform payouts, brand sponsorship pricing, and tax reserves across YouTube Long-Form, Shorts, TikTok, Instagram Reels, and Substack."
+        descFr="Estimez vos revenus AdSense/plateformes, tarifs de sponsoring et provisions fiscales sur YouTube, Shorts, TikTok, Instagram Reels et Substack."
+      />
 
       <AdSlot slotId="creator-top" format="horizontal" />
       <CreatorCalculator />

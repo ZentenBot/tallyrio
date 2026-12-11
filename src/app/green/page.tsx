@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import GreenRoiCalculator from "@/components/calculators/GreenRoiCalculator";
 import AdSlot from "@/components/AdSlot";
 import EditorialSection from "@/components/EditorialSection";
+import PageHeader from "@/components/PageHeader";
 
 export const metadata: Metadata = {
   title: "US Solar Panel ROI & EV vs Gas Savings Calculator (50 States)",
@@ -12,15 +13,14 @@ export const metadata: Metadata = {
 export default function GreenPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mb-6">
-        <span className="text-xs font-bold uppercase tracking-wider text-teal-700">Green Energy &amp; Mobility Suite</span>
-        <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-          US Solar Panel ROI &amp; EV vs Gas Savings Calculator
-        </h1>
-        <p className="mt-2 max-w-3xl text-sm text-slate-600">
-          Pre-loaded with all 50 US states&apos; average electricity rates (¢/kWh), gas prices, peak sun hours, state solar rebates, and the 30% Federal Residential Clean Energy Credit.
-        </p>
-      </div>
+      <PageHeader
+        eyebrowEn="Green Energy & Mobility Suite"
+        eyebrowFr="Énergie Solaire & Véhicules Électriques"
+        titleEn="US Solar Panel ROI & EV vs Gas Savings Calculator"
+        titleFr="Calculateur Rentabilité Solaire & VE vs Essence"
+        descEn="Pre-loaded with all 50 US states' average electricity rates, gas prices, peak sun hours, state solar rebates, and the 30% Federal Clean Energy Credit."
+        descFr="Pré-chargé avec les tarifs d'électricité, prix de l'essence, heures d'ensoleillement, aides locales et le crédit fédéral de 30% dans les 50 États."
+      />
 
       <AdSlot slotId="green-top" format="horizontal" />
       <GreenRoiCalculator />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import EcommerceCalculator from "@/components/calculators/EcommerceCalculator";
 import AdSlot from "@/components/AdSlot";
 import EditorialSection from "@/components/EditorialSection";
+import PageHeader from "@/components/PageHeader";
 
 export const metadata: Metadata = {
   title: "E-Commerce Profit & Marketplace Fee Calculator (Amazon, Etsy, Shopify, TikTok)",
@@ -19,15 +20,14 @@ export const metadata: Metadata = {
 export default function EcommercePage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mb-6">
-        <span className="text-xs font-bold uppercase tracking-wider text-teal-700">E-Commerce &amp; Seller Suite</span>
-        <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-          E-Commerce Profit &amp; Marketplace Fee Calculator
-        </h1>
-        <p className="mt-2 max-w-3xl text-sm text-slate-600">
-          Compare exact marketplace fees, payment processing charges, net profit margins, and break-even ad ROAS across Amazon FBA, Etsy, Shopify, TikTok Shop, eBay, Stripe, and PayPal.
-        </p>
-      </div>
+      <PageHeader
+        eyebrowEn="E-Commerce & Seller Suite"
+        eyebrowFr="E-Commerce & Vendeurs"
+        titleEn="E-Commerce Profit & Marketplace Fee Calculator"
+        titleFr="Calculateur de Marge & Frais E-Commerce"
+        descEn="Compare exact marketplace fees, payment processing charges, net profit margins, and break-even ad ROAS across Amazon FBA, Etsy, Shopify, TikTok Shop, eBay, Stripe, and PayPal."
+        descFr="Comparez vos commissions plateformes, frais Stripe/PayPal, marges nettes et ROAS seuil sur Amazon FBA, Etsy, Shopify, TikTok Shop, eBay, Stripe et PayPal."
+      />
 
       <AdSlot slotId="ecom-top" format="horizontal" />
       <EcommerceCalculator />

@@ -3,6 +3,7 @@ import Link from "next/link";
 import TaxCalculator from "@/components/calculators/TaxCalculator";
 import AdSlot from "@/components/AdSlot";
 import EditorialSection from "@/components/EditorialSection";
+import PageHeader from "@/components/PageHeader";
 import { US_STATES } from "@/data/usStates";
 
 export const metadata: Metadata = {
@@ -14,15 +15,14 @@ export const metadata: Metadata = {
 export default function TaxPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mb-6">
-        <span className="text-xs font-bold uppercase tracking-wider text-teal-700">US Tax &amp; Freelance Suite</span>
-        <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-          US 1099 Freelance Tax &amp; Take-Home Pay Calculator
-        </h1>
-        <p className="mt-2 max-w-3xl text-sm text-slate-600">
-          Estimate your Federal income tax, 15.3% Self-Employment tax, state income tax, and quarterly IRS payments — plus compare any two US states side-by-side or plan backward from your target net income.
-        </p>
-      </div>
+      <PageHeader
+        eyebrowEn="US Tax & Business Suite"
+        eyebrowFr="Impôts & Entreprise USA"
+        titleEn="US 1099, Freelance & Business Tax Calculator"
+        titleFr="Calculateur d'Impôts USA : Salarié (W-2), 1099 & LLC"
+        descEn="Estimate Federal income tax, Self-Employment / FICA tax, state income tax, and quarterly IRS payments across all 50 US states."
+        descFr="Estimez vos impôts fédéraux, FICA / travailleur indépendant, impôts d'État et acomptes trimestriels IRS dans les 50 États américains."
+      />
 
       <AdSlot slotId="tax-top" format="horizontal" />
       <TaxCalculator initialStateSlug="california" />
