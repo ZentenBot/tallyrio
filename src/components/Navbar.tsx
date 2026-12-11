@@ -12,6 +12,7 @@ export default function Navbar() {
   const { lang, setLang, t } = useI18n();
 
   const navLinks = [
+    { href: "/us-salary", label: lang === "fr" ? "Salaire US" : "US Salary" },
     { href: "/tax", label: t("cat_tax") },
     { href: "/global/uk", label: t("nav_global") },
     { href: "/ecommerce", label: t("cat_ecommerce") },

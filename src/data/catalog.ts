@@ -47,6 +47,18 @@ export const CATEGORIES: { id: CategoryId; label: string; desc: string; href: st
 
 export const CALCULATOR_CATALOG: CalculatorCatalogItem[] = [
   {
+    id: "us-salary-after-tax",
+    href: "/us-salary",
+    category: "tax",
+    categoryLabel: "US Salary & Paycheck",
+    title: "US Salary After Tax Calculator (W-2 Paycheck & 401k)",
+    shortDesc:
+      "Calculate exact 2026 US take-home pay (yearly, monthly, biweekly, or hourly) after Federal tax, FICA, 401(k), health insurance, bonus, and state tax across all 50 states.",
+    badge: "W-2 Paycheck",
+    features: ["401(k), Bonus & Health Options", "Biweekly & Hourly Paycheck", "50-State Net Pay Table"],
+    keywords: ["us salary", "salary after tax", "paycheck", "w2", "take home", "401k", "hourly", "biweekly", "california", "texas"],
+  },
+  {
     id: "us-freelance-tax",
     href: "/tax",
     category: "tax",

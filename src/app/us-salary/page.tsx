@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+import UsSalaryCalculator from "@/components/calculators/UsSalaryCalculator";
+import AdSlot from "@/components/AdSlot";
+import EditorialSection from "@/components/EditorialSection";
+
+export const metadata: Metadata = {
+  title: "US Salary After Tax Calculator (2026 Paycheck, 401k & 50 States)",
+  description:
+    "Calculate your 2026 US take-home salary after Federal income tax, 6.2% Social Security, 1.45% Medicare, state tax, 401(k), and health insurance across all 50 US states.",
+};
+
+export default function UsSalaryPage() {
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mb-6">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#1b809e]">
+          US W-2 Paycheck &amp; Salary Suite
+        </span>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#2c3e50] sm:text-3xl">
+          US Salary After Tax Calculator (2026)
+        </h1>
+        <p className="mt-2 max-w-3xl text-sm text-[#5a6272]">
+          Enter your annual, monthly, biweekly, or hourly salary to calculate exact take-home pay after Federal tax, FICA (Social Security &amp; Medicare), state tax, 401(k) contributions, and health insurance.
+        </p>
+      </div>
+
+      <AdSlot slotId="us-salary-top" format="horizontal" />
+      <UsSalaryCalculator />
+      <AdSlot slotId="us-salary-mid" format="in-article" />
+
+      <EditorialSection
+        title="US Salary After Tax Calculator (2026)"
+        urlPath="/us-salary"
+        category="tax"
+        methodology={[
+          "Pre-tax 401(k) contributions (up to the $23,500 annual limit) and Section 125 health insurance premiums reduce your Federal and State taxable income.",
+          "W-2 employees pay 6.2% Social Security tax (up to the $176,100 wage cap) and 1.45% Medicare tax (plus 0.9% Additional Medicare above $200k Single / $250k Married).",
+          "Progressive 2026 Federal tax brackets apply after the Standard Deduction ($15,000 Single, $22,500 Head of Household, $30,000 Married Filing Jointly).",
+          "Compare your net paycheck across all 50 US states instantly — including 0% state income tax states like Texas, Florida, Washington, and Nevada.",
+        ]}
+        workedExample={{
+          heading: "Example: $85,000 W-2 Salary in California vs Texas",
+          points: [
+            "With 5% pre-tax 401(k) ($4,250/yr) and $150/mo health insurance, Federal taxable income drops significantly.",
+            "FICA taxes (Social Security + Medicare) total roughly $6,365 per year in both states.",
+            "Living in Texas instead of California saves over $5,500+ per year in state income tax on an $85,000 salary.",
+          ],
+        }}
+        faqs={[
+          {
+            q: "How is a W-2 salary taxed differently from 1099 freelance income?",
+            a: "W-2 employees pay only half of FICA taxes (7.65%) because their employer pays the other 7.65%. Self-employed 1099 contractors pay the full 15.3% Self-Employment tax, though they can deduct business expenses.",
+          },
+          {
+            q: "Does contributing to a traditional 401(k) reduce my paycheck taxes?",
+            a: "Yes. Traditional 401(k) contributions are deducted pre-tax for Federal and most State income taxes, lowering your tax bill today (though FICA still applies).",
+          },
+        ]}
+      />
+    </div>
+  );
+}

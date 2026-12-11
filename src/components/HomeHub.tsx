@@ -62,8 +62,11 @@ export default function HomeHub() {
 
             {/* Quick Country Launch Pills */}
             <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
+              <Link href="/us-salary" className="rounded-md border border-[#1b809e] bg-[#1b809e] px-3 py-1.5 text-white hover:bg-[#18708c] transition">
+                🇺🇸 US Salary After Tax
+              </Link>
               <Link href="/tax" className="rounded-md border border-[#dee2e6] bg-white px-3 py-1.5 text-[#2c3e50] hover:border-[#1b809e] hover:text-[#1b809e] transition">
-                🇺🇸 US 1099 Tax (50 States)
+                🇺🇸 US 1099 / Business Tax
               </Link>
               <Link href="/global/uk" className="rounded-md border border-[#dee2e6] bg-white px-3 py-1.5 text-[#2c3e50] hover:border-[#1b809e] hover:text-[#1b809e] transition">
                 🇬🇧 UK Tax (£)
