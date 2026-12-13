@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     languages: {
       en: "/",
       fr: "/fr",
+      es: "/es",
     },
   },
 };

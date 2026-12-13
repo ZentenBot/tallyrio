@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     languages: {
       en: "/us-salary",
       fr: "/fr/salaire-us",
+      es: "/es/salario-us",
     },
   },
 };

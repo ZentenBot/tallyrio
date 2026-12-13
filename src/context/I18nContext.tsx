@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 
-export type Lang = "en" | "fr";
+export type Lang = "en" | "fr" | "es";
 
 const DICT: Record<Lang, Record<string, string>> = {
   en: {
@@ -67,6 +67,37 @@ const DICT: Record<Lang, Record<string, string>> = {
     terms: "Conditions & Avis",
     contact: "Nous Contacter",
   },
+  es: {
+    tagline: "Calculadoras Financieras y Fiscales",
+    privacyBadge: "100% Privado en tu Navegador",
+    heroBadge: "100% Privado · Sin Subir Datos · Gratis para Siempre",
+    heroTitle1: "Calculadoras Inteligentes para",
+    heroTitleAccent: "Tu Dinero",
+    heroSub:
+      "Comparaciones lado a lado, gráficos en vivo, modo inverso y exportación PDF/CSV en 1 clic: salario neto e impuestos en USA (50 estados), UK, Canadá, Australia, e-commerce, energía solar/VE y costos de IA.",
+    searchPlaceholder:
+      "Buscar calculadoras (ej. salario USA, impuestos 1099, California, Texas, Amazon FBA)...",
+    allSuites: "Todas las Suites",
+    launchCalc: "Abrir Calculadora",
+    globalHubsEyebrow: "Hubs Fiscales Internacionales",
+    globalHubsTitle: "Calculadoras de Impuestos: USA, UK, Canadá y Australia",
+    usStatesEyebrow: "Calculadoras por Estado de USA",
+    usStatesTitle: "Impuestos 1099 y Salario Neto por Estado en USA",
+    viewAllStates: "Ver los 50 Estados →",
+    cat_tax: "Impuestos USA",
+    cat_ecommerce: "E-Commerce",
+    cat_green: "VE y Solar",
+    cat_ai: "Costo IA",
+    cat_creator: "Creadores",
+    nav_global: "UK / CA / AU",
+    footer_suites: "Calculadoras",
+    footer_global: "Hubs Globales",
+    footer_legal: "Empresa y Legal",
+    about: "Acerca de TallyRio",
+    privacy: "Política de Privacidad",
+    terms: "Términos y Aviso",
+    contact: "Contacto",
+  },
 };
 
 interface I18nContextValue {
@@ -87,7 +118,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem("tallyrio_lang");
-      if (saved === "fr" || saved === "en") {
+      if (saved === "fr" || saved === "en" || saved === "es") {
         setLangState(saved);
         document.documentElement.lang = saved;
       }

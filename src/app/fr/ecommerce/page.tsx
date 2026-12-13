@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     languages: {
       en: "/ecommerce",
       fr: "/fr/ecommerce",
+      es: "/es/ecommerce",
     },
   },
 };

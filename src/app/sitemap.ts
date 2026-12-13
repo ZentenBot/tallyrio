@@ -53,5 +53,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/fr/ecommerce`, lastModified: now, changeFrequency: "weekly", priority: 0.88 },
   ];
 
-  return [...corePages, ...globalPages, ...frenchPages, ...guidePages, ...statePages];
+  const spanishPages: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/es`, lastModified: now, changeFrequency: "weekly", priority: 0.92 },
+    { url: `${baseUrl}/es/salario-us`, lastModified: now, changeFrequency: "weekly", priority: 0.92 },
+    { url: `${baseUrl}/es/impuestos-usa`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/es/ecommerce`, lastModified: now, changeFrequency: "weekly", priority: 0.88 },
+  ];
+
+  return [...corePages, ...globalPages, ...frenchPages, ...spanishPages, ...guidePages, ...statePages];
 }

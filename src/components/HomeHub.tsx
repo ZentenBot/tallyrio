@@ -110,7 +110,7 @@ export default function HomeHub() {
                   : "bg-[#eff3f7] text-[#5a6272] hover:text-[#2c3e50]"
               }`}
             >
-              {cat.label && (lang === "fr" ? cat.labelFr : cat.label)}
+              {cat.label && (lang === "fr" ? cat.labelFr : lang === "es" ? cat.labelEs : cat.label)}
             </button>
           ))}
         </div>
@@ -126,17 +126,17 @@ export default function HomeHub() {
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#1b809e]">
-                    {lang === "fr" ? calc.categoryLabelFr : calc.categoryLabel}
+                    {lang === "fr" ? calc.categoryLabelFr : lang === "es" ? calc.categoryLabelEs : calc.categoryLabel}
                   </span>
                   <span className="rounded bg-[#eaf4fa] px-2 py-0.5 text-[11px] font-bold text-[#1b809e]">
                     {calc.badge}
                   </span>
                 </div>
                 <h2 className="mt-2.5 text-base font-bold text-[#2c3e50] group-hover:text-[#1b809e] transition">
-                  {lang === "fr" ? calc.titleFr : calc.title}
+                  {lang === "fr" ? calc.titleFr : lang === "es" ? calc.titleEs : calc.title}
                 </h2>
                 <p className="mt-1.5 text-xs leading-relaxed text-[#5a6272]">
-                  {lang === "fr" ? calc.shortDescFr : calc.shortDesc}
+                  {lang === "fr" ? calc.shortDescFr : lang === "es" ? calc.shortDescEs : calc.shortDesc}
                 </p>
                 <ul className="mt-3.5 space-y-1">
                   {calc.features.map((f) => (
@@ -215,11 +215,15 @@ export default function HomeHub() {
             <div className="flex items-center gap-2">
               <BookOpen className="h-4 w-4 text-[#f2690d]" />
               <h2 className="text-lg font-bold text-[#2c3e50]">
-                {lang === "fr" ? "Guides Fiscaux, E-Commerce & IA" : "Tax, E-Commerce & AI Cost Guides"}
+                {lang === "fr"
+                  ? "Guides Fiscaux, E-Commerce & IA"
+                  : lang === "es"
+                  ? "Guías de Impuestos, E-Commerce e IA"
+                  : "Tax, E-Commerce & AI Cost Guides"}
               </h2>
             </div>
             <Link href="/guides" className="text-xs font-bold text-[#1b809e] hover:text-[#f2690d]">
-              {lang === "fr" ? "Tous les Guides →" : "All Guides →"}
+              {lang === "fr" ? "Tous les Guides →" : lang === "es" ? "Todas las Guías →" : "All Guides →"}
             </Link>
           </div>
           <div className="mt-4 grid gap-4 md:grid-cols-3">

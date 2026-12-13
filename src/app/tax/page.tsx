@@ -10,6 +10,13 @@ export const metadata: Metadata = {
   title: "US 1099 Freelance Tax & Take-Home Pay Calculator (50 States)",
   description:
     "Calculate 2026 US self-employment tax (15.3%), federal income tax, QBI deduction, quarterly IRS payments, and compare take-home pay across all 50 US states.",
+  alternates: {
+    canonical: "/tax",
+    languages: {
+      en: "/tax",
+      es: "/es/impuestos-usa",
+    },
+  },
 };
 
 export default function TaxPage() {
