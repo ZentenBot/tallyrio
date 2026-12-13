@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import UsSalaryCalculator from "@/components/calculators/UsSalaryCalculator";
 import AdSlot from "@/components/AdSlot";
 import EditorialSection from "@/components/EditorialSection";
@@ -36,6 +37,37 @@ export default function UsSalaryPage() {
       <AdSlot slotId="us-salary-top" format="horizontal" />
       <UsSalaryCalculator />
       <AdSlot slotId="us-salary-mid" format="in-article" />
+
+      <section className="sat-card my-8 p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-base font-bold text-[#2c3e50]">Popular 2026 US Salary After-Tax Breakdowns</h2>
+          <Link href="/compare" className="text-xs font-bold text-[#1b809e] hover:text-[#f2690d]">
+            State &amp; Tax Comparisons &rarr;
+          </Link>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2 text-xs">
+          {[
+            { href: "/us-salary/60000-after-tax-texas", label: "$60,000 in Texas" },
+            { href: "/us-salary/65000-after-tax-california", label: "$65,000 in California" },
+            { href: "/us-salary/75000-after-tax-florida", label: "$75,000 in Florida" },
+            { href: "/us-salary/85000-after-tax-new-york", label: "$85,000 in New York" },
+            { href: "/us-salary/100000-after-tax-california", label: "$100,000 in California" },
+            { href: "/us-salary/100000-after-tax-texas", label: "$100,000 in Texas" },
+            { href: "/us-salary/120000-after-tax-washington", label: "$120,000 in Washington" },
+            { href: "/us-salary/150000-after-tax-new-york", label: "$150,000 in New York" },
+            { href: "/compare/california-vs-texas-salary", label: "California vs Texas" },
+            { href: "/compare/new-york-vs-florida-salary", label: "New York vs Florida" },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded border border-[#dee2e6] bg-[#f3f7fb] px-2.5 py-1.5 font-semibold text-[#2c3e50] hover:border-[#1b809e] hover:text-[#1b809e]"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <EditorialSection
         title="US Salary After Tax Calculator (2026)"

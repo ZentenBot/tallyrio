@@ -94,10 +94,16 @@ function computeW2SalaryTax(
   };
 }
 
-export default function UsSalaryCalculator() {
+export default function UsSalaryCalculator({
+  initialSalary = 85000,
+  initialStateSlug = "california",
+}: {
+  initialSalary?: number;
+  initialStateSlug?: string;
+} = {}) {
   const [inputPeriod, setInputPeriod] = useState<PeriodKey>("year");
-  const [inputAmount, setInputAmount] = useState(85000);
-  const [stateSlug, setStateSlug] = useState("california");
+  const [inputAmount, setInputAmount] = useState(initialSalary);
+  const [stateSlug, setStateSlug] = useState(initialStateSlug);
   const [filing, setFiling] = useState<FilingStatus>("single");
   const [hoursPerWeek, setHoursPerWeek] = useState(40);
   const [weeksPerYear, setWeeksPerYear] = useState(52);

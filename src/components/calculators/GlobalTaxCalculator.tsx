@@ -150,12 +150,20 @@ function calculateCountryTax(
   };
 }
 
-export default function GlobalTaxCalculator({ country }: { country: GlobalCountryConfig }) {
+export default function GlobalTaxCalculator({
+  country,
+  initialGross,
+  initialRegionId,
+}: {
+  country: GlobalCountryConfig;
+  initialGross?: number;
+  initialRegionId?: string;
+}) {
   const { lang } = useI18n();
   const [mode, setMode] = useState<GlobalIncomeMode>("salaried");
-  const [gross, setGross] = useState(country.defaultIncome);
+  const [gross, setGross] = useState(initialGross ?? country.defaultIncome);
   const [expenses, setExpenses] = useState(country.defaultExpenses);
-  const [regionId, setRegionId] = useState(country.regions?.[0]?.id || "");
+  const [regionId, setRegionId] = useState(initialRegionId || country.regions?.[0]?.id || "");
   const [activeTab, setActiveTab] = useState<"summary" | "breakdown">("summary");
   const [period, setPeriod] = useState<PeriodKey>("month");
 

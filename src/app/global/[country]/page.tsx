@@ -79,6 +79,40 @@ export default async function GlobalCountryPage({
       <GlobalTaxCalculator country={cfg} />
       <AdSlot slotId={`global-${cfg.slug}-mid`} format="in-article" />
 
+      {cfg.slug === "australia" && (
+        <section className="sat-card my-8 p-6">
+          <h2 className="text-base font-bold text-[#2c3e50]">Popular Sydney (NSW) Salary After-Tax Breakdowns</h2>
+          <div className="mt-3 flex flex-wrap gap-2 text-xs">
+            {[70000, 85000, 100000, 120000, 150000, 180000].map((amt) => (
+              <Link
+                key={amt}
+                href={`/global/australia/salary/${amt}-sydney`}
+                className="rounded border border-[#dee2e6] bg-[#f3f7fb] px-3 py-1.5 font-semibold text-[#2c3e50] hover:border-[#1b809e] hover:text-[#1b809e]"
+              >
+                A${amt.toLocaleString("en-US")} in Sydney
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {cfg.slug === "canada" && (
+        <section className="sat-card my-8 p-6">
+          <h2 className="text-base font-bold text-[#2c3e50]">Popular British Columbia (Vancouver) Salary Breakdowns</h2>
+          <div className="mt-3 flex flex-wrap gap-2 text-xs">
+            {[60000, 75000, 85000, 100000, 120000, 150000].map((amt) => (
+              <Link
+                key={amt}
+                href={`/global/canada/salary/${amt}-bc`}
+                className="rounded border border-[#dee2e6] bg-[#f3f7fb] px-3 py-1.5 font-semibold text-[#2c3e50] hover:border-[#1b809e] hover:text-[#1b809e]"
+              >
+                C${amt.toLocaleString("en-US")} in BC
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       <EditorialSection
         title={cfg.headline}
         urlPath={`/global/${cfg.slug}`}

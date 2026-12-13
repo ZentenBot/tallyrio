@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { US_STATES } from "@/data/usStates";
 import { GLOBAL_COUNTRIES } from "@/data/globalCountries";
 import { EDITORIAL_GUIDES } from "@/data/guides";
+import { getAllUsSalarySlugs, SYDNEY_SALARY_TIERS, BC_SALARY_TIERS } from "@/data/salaryPages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tallyrio.com";
@@ -60,5 +61,45 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/es/ecommerce`, lastModified: now, changeFrequency: "weekly", priority: 0.88 },
   ];
 
-  return [...corePages, ...globalPages, ...frenchPages, ...spanishPages, ...guidePages, ...statePages];
+  const comparePages: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/compare`, lastModified: now, changeFrequency: "weekly", priority: 0.88 },
+    { url: `${baseUrl}/compare/california-vs-texas-salary`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/compare/new-york-vs-florida-salary`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/compare/w2-vs-1099-tax`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/compare/amazon-fba-vs-shopify`, lastModified: now, changeFrequency: "monthly", priority: 0.88 },
+  ];
+
+  const usSalaryPages: MetadataRoute.Sitemap = getAllUsSalarySlugs().map((slug) => ({
+    url: `${baseUrl}/us-salary/${slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.82,
+  }));
+
+  const sydneyPages: MetadataRoute.Sitemap = SYDNEY_SALARY_TIERS.map((amt) => ({
+    url: `${baseUrl}/global/australia/salary/${amt}-sydney`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.84,
+  }));
+
+  const bcPages: MetadataRoute.Sitemap = BC_SALARY_TIERS.map((amt) => ({
+    url: `${baseUrl}/global/canada/salary/${amt}-bc`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.84,
+  }));
+
+  return [
+    ...corePages,
+    ...globalPages,
+    ...comparePages,
+    ...frenchPages,
+    ...spanishPages,
+    ...guidePages,
+    ...statePages,
+    ...usSalaryPages,
+    ...sydneyPages,
+    ...bcPages,
+  ];
 }
