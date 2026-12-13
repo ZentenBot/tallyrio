@@ -31,10 +31,12 @@ export default function Footer() {
               {CATEGORIES.map((cat) => (
                 <li key={cat.id}>
                   <Link href={cat.href} className="text-slate-300 hover:text-[#f2690d] transition">
-                    {lang === "fr" ? cat.labelFr : cat.label}
+                    {lang === "fr" ? cat.labelFr : lang === "es" ? cat.labelEs : cat.label}
                   </Link>
                 </li>
               ))}
+              <li><Link href="/hourly-to-salary" className="text-slate-300 hover:text-[#f2690d] transition">Hourly to Salary</Link></li>
+              <li><Link href="/compound-interest" className="text-slate-300 hover:text-[#f2690d] transition">401(k) &amp; Compound Interest</Link></li>
             </ul>
           </div>
 

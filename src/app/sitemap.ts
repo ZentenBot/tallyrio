@@ -17,6 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const corePages: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/`, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
     { url: `${baseUrl}/us-salary`, lastModified: now, changeFrequency: "weekly", priority: 0.98 },
+    { url: `${baseUrl}/hourly-to-salary`, lastModified: now, changeFrequency: "weekly", priority: 0.96 },
+    { url: `${baseUrl}/compound-interest`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/tax`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/ecommerce`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/green`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
