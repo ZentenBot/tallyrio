@@ -94,12 +94,12 @@ export interface AIModelPricing {
 export const AI_MODELS: AIModelPricing[] = [
   { id: "gemini-2.5-flash", provider: "Google", name: "Gemini 2.5 Flash", inputPer1M: 0.15, outputPer1M: 0.6, tier: "Budget" },
   { id: "gemini-2.5-pro", provider: "Google", name: "Gemini 2.5 Pro", inputPer1M: 1.25, outputPer1M: 10.0, tier: "Flagship" },
-  { id: "gpt-4o-mini", provider: "OpenAI", name: "GPT-4o mini", inputPer1M: 0.15, outputPer1M: 0.6, tier: "Budget" },
-  { id: "gpt-4o", provider: "OpenAI", name: "GPT-4o", inputPer1M: 2.5, outputPer1M: 10.0, tier: "Flagship" },
-  { id: "claude-3.7-sonnet", provider: "Anthropic", name: "Claude 3.7 Sonnet", inputPer1M: 3.0, outputPer1M: 15.0, tier: "Flagship" },
-  { id: "claude-3.5-haiku", provider: "Anthropic", name: "Claude 3.5 Haiku", inputPer1M: 0.8, outputPer1M: 4.0, tier: "Balanced" },
-  { id: "deepseek-v3", provider: "DeepSeek", name: "DeepSeek V3", inputPer1M: 0.27, outputPer1M: 1.1, tier: "Budget" },
-  { id: "llama-3.3-70b", provider: "Meta / Groq", name: "Llama 3.3 70B", inputPer1M: 0.59, outputPer1M: 0.79, tier: "Balanced" },
+  { id: "gpt-5-mini", provider: "OpenAI", name: "GPT-5 mini", inputPer1M: 0.25, outputPer1M: 2.0, tier: "Budget" },
+  { id: "gpt-5", provider: "OpenAI", name: "GPT-5", inputPer1M: 1.25, outputPer1M: 10.0, tier: "Flagship" },
+  { id: "claude-sonnet-4.5", provider: "Anthropic", name: "Claude Sonnet 4.5", inputPer1M: 3.0, outputPer1M: 15.0, tier: "Flagship" },
+  { id: "claude-haiku-4.5", provider: "Anthropic", name: "Claude Haiku 4.5", inputPer1M: 1.0, outputPer1M: 5.0, tier: "Balanced" },
+  { id: "deepseek-r1", provider: "DeepSeek", name: "DeepSeek R1 / V3", inputPer1M: 0.55, outputPer1M: 2.19, tier: "Budget" },
+  { id: "llama-4-maverick", provider: "Meta / Groq", name: "Llama 4 Maverick", inputPer1M: 0.5, outputPer1M: 0.77, tier: "Balanced" },
 ];
 
 export interface CreatorPlatform {
