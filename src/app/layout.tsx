@@ -63,6 +63,42 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={roboto.variable}>
       <head>
         <meta name="p:domain_verify" content="7cca3fe3d48c8f2224a35d551f5de9cd" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "WebSite",
+                  "@id": "https://www.tallyrio.com/#website",
+                  url: "https://www.tallyrio.com",
+                  name: "TallyRio",
+                  alternateName: ["Tally Rio", "TallyRio.com"],
+                  description:
+                    "Free, 100% client-side US & Global salary, tax, e-commerce profit, solar/EV ROI, and AI API cost calculators.",
+                  inLanguage: ["en", "fr", "es"],
+                },
+                {
+                  "@type": "Organization",
+                  "@id": "https://www.tallyrio.com/#organization",
+                  name: "TallyRio",
+                  alternateName: ["Tally Rio"],
+                  url: "https://www.tallyrio.com",
+                  logo: "https://www.tallyrio.com/icon.svg",
+                  email: "support@tallyrio.com",
+                  sameAs: [
+                    "https://www.producthunt.com/products/tallyrio",
+                    "https://www.saashub.com/tallyrio",
+                    "https://alternativeto.net/software/tallyrio/",
+                    "https://peerlist.io/vsvineee/project/tallyrio",
+                    "https://github.com/ZentenBot/tallyrio",
+                  ],
+                },
+              ],
+            }),
+          }}
+        />
         {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
         {adsenseClient && (
           <Script
