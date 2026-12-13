@@ -16,10 +16,13 @@ export default function CreatorPage() {
       <PageHeader
         eyebrowEn="Creator Economy Suite"
         eyebrowFr="Économie des Créateurs"
+        eyebrowEs="Economía de Creadores"
         titleEn="Creator Earnings, Sponsor Rate & Net Tax Calculator"
         titleFr="Calculateur de Revenus Créateurs, Sponsors & Impôts"
+        titleEs="Calculadora de Ingresos de Creadores, Patrocinios e Impuestos"
         descEn="Model realistic Tier-1 AdSense/platform payouts, brand sponsorship pricing, and tax reserves across YouTube Long-Form, Shorts, TikTok, Instagram Reels, and Substack."
         descFr="Estimez vos revenus AdSense/plateformes, tarifs de sponsoring et provisions fiscales sur YouTube, Shorts, TikTok, Instagram Reels et Substack."
+        descEs="Estima tus ingresos de AdSense, tarifas de patrocinios y reserva fiscal en YouTube, Shorts, TikTok, Instagram Reels y Substack."
       />
 
       <AdSlot slotId="creator-top" format="horizontal" />

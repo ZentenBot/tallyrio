@@ -117,6 +117,19 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
+      const path = window.location.pathname;
+      if (path === "/es" || path.startsWith("/es/")) {
+        setLangState("es");
+        document.documentElement.lang = "es";
+        window.localStorage.setItem("tallyrio_lang", "es");
+        return;
+      }
+      if (path === "/fr" || path.startsWith("/fr/")) {
+        setLangState("fr");
+        document.documentElement.lang = "fr";
+        window.localStorage.setItem("tallyrio_lang", "fr");
+        return;
+      }
       const saved = window.localStorage.getItem("tallyrio_lang");
       if (saved === "fr" || saved === "en" || saved === "es") {
         setLangState(saved);

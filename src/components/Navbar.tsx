@@ -1,21 +1,50 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { Menu, X, Globe, ShieldCheck, Home } from "lucide-react";
-import { useI18n } from "@/context/I18nContext";
+import { useI18n, type Lang } from "@/context/I18nContext";
+
+const LOCALE_ROUTE_GROUPS: Array<Record<Lang, string>> = [
+  { en: "/", fr: "/fr", es: "/es" },
+  { en: "/us-salary", fr: "/fr/salaire-us", es: "/es/salario-us" },
+  { en: "/tax", fr: "/tax", es: "/es/impuestos-usa" },
+  { en: "/ecommerce", fr: "/fr/ecommerce", es: "/es/ecommerce" },
+  { en: "/global/canada", fr: "/fr/impot-canada", es: "/global/canada" },
+];
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const { lang, setLang, t } = useI18n();
 
+  const handleLanguageChange = (next: Lang) => {
+    setLang(next);
+    const normalized = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+    const match = LOCALE_ROUTE_GROUPS.find((g) => Object.values(g).includes(normalized));
+    if (match && match[next] !== normalized) {
+      router.push(match[next]);
+    }
+  };
+
+  const homeHref = lang === "fr" ? "/fr" : lang === "es" ? "/es" : "/";
+
   const navLinks = [
-    { href: "/us-salary", label: lang === "fr" ? "Salaire US" : lang === "es" ? "Salario USA" : "US Salary" },
-    { href: "/tax", label: t("cat_tax") },
+    {
+      href: lang === "fr" ? "/fr/salaire-us" : lang === "es" ? "/es/salario-us" : "/us-salary",
+      label: lang === "fr" ? "Salaire US" : lang === "es" ? "Salario USA" : "US Salary",
+    },
+    {
+      href: lang === "es" ? "/es/impuestos-usa" : "/tax",
+      label: t("cat_tax"),
+    },
     { href: "/global/uk", label: t("nav_global") },
-    { href: "/ecommerce", label: t("cat_ecommerce") },
+    {
+      href: lang === "fr" ? "/fr/ecommerce" : lang === "es" ? "/es/ecommerce" : "/ecommerce",
+      label: t("cat_ecommerce"),
+    },
     { href: "/green", label: t("cat_green") },
     { href: "/ai-cost", label: t("cat_ai") },
     { href: "/creator", label: t("cat_creator") },
@@ -27,7 +56,7 @@ export default function Navbar() {
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         {/* Left: Brand + Desktop Links */}
         <div className="flex items-center gap-6">
-          <Link href="/" className="flex items-center gap-2 shrink-0">
+          <Link href={homeHref} className="flex items-center gap-2 shrink-0">
             <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#1b809e] text-white">
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <rect x="4" y="3" width="16" height="18" rx="3" />
@@ -74,7 +103,7 @@ export default function Navbar() {
             <Globe className="ml-1.5 mr-1 h-3.5 w-3.5 text-slate-400" />
             <button
               type="button"
-              onClick={() => setLang("en")}
+              onClick={() => handleLanguageChange("en")}
               className={`rounded-sm px-2 py-0.5 transition ${
                 lang === "en" ? "bg-[#1b809e] text-white" : "text-slate-300 hover:text-white"
               }`}
@@ -83,7 +112,7 @@ export default function Navbar() {
             </button>
             <button
               type="button"
-              onClick={() => setLang("fr")}
+              onClick={() => handleLanguageChange("fr")}
               className={`rounded-sm px-2 py-0.5 transition ${
                 lang === "fr" ? "bg-[#f2690d] text-white" : "text-slate-300 hover:text-white"
               }`}
@@ -92,7 +121,7 @@ export default function Navbar() {
             </button>
             <button
               type="button"
-              onClick={() => setLang("es")}
+              onClick={() => handleLanguageChange("es")}
               className={`rounded-sm px-2 py-0.5 transition ${
                 lang === "es" ? "bg-[#f2690d] text-white" : "text-slate-300 hover:text-white"
               }`}

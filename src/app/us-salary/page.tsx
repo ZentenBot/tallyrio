@@ -24,10 +24,13 @@ export default function UsSalaryPage() {
       <PageHeader
         eyebrowEn="US W-2 Paycheck & Salary Suite"
         eyebrowFr="Salaire & Fiche de Paie USA (W-2)"
+        eyebrowEs="Salario y Nómina USA (W-2)"
         titleEn="US Salary After Tax Calculator (2026)"
         titleFr="Calculateur de Salaire Net USA (2026)"
+        titleEs="Calculadora de Salario Neto USA (2026)"
         descEn="Enter your annual, monthly, biweekly, or hourly salary to calculate exact take-home pay after Federal tax, FICA (Social Security & Medicare), state tax, 401(k) contributions, and health insurance."
         descFr="Entrez votre salaire annuel, mensuel, bimensuel ou horaire pour calculer votre revenu net après impôts fédéraux, FICA, impôt d'État, 401(k) et mutuelle santé."
+        descEs="Ingresa tu salario anual, mensual, quincenal o por hora para calcular tu sueldo neto exacto después de impuestos federales, FICA, impuesto estatal, 401(k) y seguro médico."
       />
 
       <AdSlot slotId="us-salary-top" format="horizontal" />

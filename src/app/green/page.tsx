@@ -16,10 +16,13 @@ export default function GreenPage() {
       <PageHeader
         eyebrowEn="Green Energy & Mobility Suite"
         eyebrowFr="Énergie Solaire & Véhicules Électriques"
+        eyebrowEs="Energía Solar y Autos Eléctricos"
         titleEn="US Solar Panel ROI & EV vs Gas Savings Calculator"
         titleFr="Calculateur Rentabilité Solaire & VE vs Essence"
+        titleEs="Calculadora de Paneles Solares y Auto Eléctrico vs Gasolina (USA)"
         descEn="Pre-loaded with all 50 US states' average electricity rates, gas prices, peak sun hours, state solar rebates, and the 30% Federal Clean Energy Credit."
         descFr="Pré-chargé avec les tarifs d'électricité, prix de l'essence, heures d'ensoleillement, aides locales et le crédit fédéral de 30% dans les 50 États."
+        descEs="Incluye tarifas eléctricas promedio, precio de gasolina, horas de sol, incentivos estatales y el crédito federal del 30% en los 50 estados de USA."
       />
 
       <AdSlot slotId="green-top" format="horizontal" />

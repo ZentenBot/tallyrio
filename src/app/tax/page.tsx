@@ -25,10 +25,13 @@ export default function TaxPage() {
       <PageHeader
         eyebrowEn="US Tax & Business Suite"
         eyebrowFr="Impôts & Entreprise USA"
+        eyebrowEs="Impuestos y Negocios USA"
         titleEn="US 1099, Freelance & Business Tax Calculator"
         titleFr="Calculateur d'Impôts USA : Salarié (W-2), 1099 & LLC"
+        titleEs="Calculadora de Impuestos USA: W-2, 1099 y LLC"
         descEn="Estimate Federal income tax, Self-Employment / FICA tax, state income tax, and quarterly IRS payments across all 50 US states."
         descFr="Estimez vos impôts fédéraux, FICA / travailleur indépendant, impôts d'État et acomptes trimestriels IRS dans les 50 États américains."
+        descEs="Estima tus impuestos federales, Self-Employment / FICA, impuesto estatal y pagos trimestrales al IRS en los 50 estados de USA."
       />
 
       <AdSlot slotId="tax-top" format="horizontal" />

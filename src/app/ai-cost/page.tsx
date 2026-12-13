@@ -16,10 +16,13 @@ export default function AiCostPage() {
       <PageHeader
         eyebrowEn="AI & SaaS Economics Suite"
         eyebrowFr="Économie IA & SaaS"
+        eyebrowEs="Costos de IA y SaaS"
         titleEn="AI API Token Cost & Automation ROI Calculator"
         titleFr="Calculateur de Coût API IA & ROI d'Automatisation"
+        titleEs="Calculadora de Costo de API IA y ROI de Automatización"
         descEn="Instantly compare monthly and yearly API bills across 8 leading LLMs and measure exact net ROI against manual contractor or team hours saved."
         descFr="Comparez instantanément vos factures API mensuelles et annuelles sur 8 modèles LLM (Gemini, GPT-4o, Claude, DeepSeek) et mesurez le ROI réel."
+        descEs="Compara al instante costos mensuales y anuales de API entre 8 modelos LLM (Gemini, GPT-4o, Claude, DeepSeek) y calcula tu ROI real."
       />
 
       <AdSlot slotId="ai-top" format="horizontal" />

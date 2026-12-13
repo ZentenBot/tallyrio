@@ -24,10 +24,13 @@ export default function EcommercePage() {
       <PageHeader
         eyebrowEn="E-Commerce & Seller Suite"
         eyebrowFr="E-Commerce & Vendeurs"
+        eyebrowEs="E-Commerce y Vendedores"
         titleEn="E-Commerce Profit & Marketplace Fee Calculator"
         titleFr="Calculateur de Marge & Frais E-Commerce"
+        titleEs="Calculadora de Margen y Comisiones E-Commerce"
         descEn="Compare exact marketplace fees, payment processing charges, net profit margins, and break-even ad ROAS across Amazon FBA, Etsy, Shopify, TikTok Shop, eBay, Stripe, and PayPal."
         descFr="Comparez vos commissions plateformes, frais Stripe/PayPal, marges nettes et ROAS seuil sur Amazon FBA, Etsy, Shopify, TikTok Shop, eBay, Stripe et PayPal."
+        descEs="Compara comisiones exactas de plataforma, cargos de pago, margen neto y ROAS de equilibrio en Amazon FBA, Etsy, Shopify, TikTok Shop, eBay, Stripe y PayPal."
       />
 
       <AdSlot slotId="ecom-top" format="horizontal" />
