@@ -62,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={roboto.variable}>
       <head>
+        <meta name="p:domain_verify" content="7cca3fe3d48c8f2224a35d551f5de9cd" />
         {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
         {adsenseClient && (
           <Script
