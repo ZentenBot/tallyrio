@@ -30,7 +30,7 @@ export default function EditorialSection({
   faqs,
 }: EditorialSectionProps) {
   const { lang } = useI18n();
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tallyrio.com";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tallyrio.com";
 
   const faqSchema = {
     "@context": "https://schema.org",

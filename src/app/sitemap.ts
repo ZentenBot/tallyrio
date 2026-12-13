@@ -4,7 +4,7 @@ import { GLOBAL_COUNTRIES } from "@/data/globalCountries";
 import { EDITORIAL_GUIDES } from "@/data/guides";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tallyrio.com";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tallyrio.com";
   const now = new Date();
 
   const corePages: MetadataRoute.Sitemap = [
