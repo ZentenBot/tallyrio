@@ -2,19 +2,32 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getGlobalCountry } from "@/data/globalCountries";
-import { BC_SALARY_TIERS, calculateBcSalary } from "@/data/salaryPages";
+import {
+  BC_SALARY_TIERS,
+  ONTARIO_SALARY_TIERS,
+  calculateBcSalary,
+  calculateOntarioSalary,
+} from "@/data/salaryPages";
 import GlobalTaxCalculator from "@/components/calculators/GlobalTaxCalculator";
 import AdSlot from "@/components/AdSlot";
 
-function parseBcSlug(slug: string): number | null {
-  const m = slug.match(/^(\d+)-bc$/);
+type CanadaProvinceSlug = "bc" | "ontario";
+
+function parseCanadaSlug(slug: string): { amount: number; province: CanadaProvinceSlug } | null {
+  const m = slug.match(/^(\d+)-(bc|ontario)$/);
   if (!m) return null;
-  const amt = Number(m[1]);
-  return BC_SALARY_TIERS.includes(amt as (typeof BC_SALARY_TIERS)[number]) ? amt : null;
+  const amount = Number(m[1]);
+  const province = m[2] as CanadaProvinceSlug;
+  const tiers = province === "bc" ? BC_SALARY_TIERS : ONTARIO_SALARY_TIERS;
+  if (!tiers.includes(amount as (typeof BC_SALARY_TIERS)[number])) return null;
+  return { amount, province };
 }
 
 export function generateStaticParams() {
-  return BC_SALARY_TIERS.map((amt) => ({ slug: `${amt}-bc` }));
+  return [
+    ...BC_SALARY_TIERS.map((amt) => ({ slug: `${amt}-bc` })),
+    ...ONTARIO_SALARY_TIERS.map((amt) => ({ slug: `${amt}-ontario` })),
+  ];
 }
 
 const fmtCad = (n: number) => `C$${Math.round(n).toLocaleString("en-US")}`;
@@ -25,51 +38,66 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const amount = parseBcSlug(slug);
-  if (!amount) return { title: "BC Salary Not Found" };
+  const parsed = parseCanadaSlug(slug);
+  if (!parsed) return { title: "Canada Salary Not Found" };
 
-  const calc = calculateBcSalary(amount);
+  const { amount, province } = parsed;
+  const isBc = province === "bc";
+  const calc = isBc ? calculateBcSalary(amount) : calculateOntarioSalary(amount);
+  const provName = isBc ? "British Columbia" : "Ontario";
+  const cityLabel = isBc ? "Vancouver" : "Toronto";
+
   return {
-    title: `${fmtCad(amount)} After Tax in British Columbia (Vancouver, 2026) — Bi-Weekly & Monthly Pay`,
-    description: `Making ${fmtCad(amount)} in British Columbia (Vancouver, Surrey, Victoria) leaves ${fmtCad(calc.netAnnual)}/year (${fmtCad(calc.netBiweekly)} bi-weekly or ${fmtCad(calc.netMonthly)}/month) after CRA federal tax, BC provincial tax, CPP, and EI.`,
+    title: `${fmtCad(amount)} After Tax in ${provName} (${cityLabel}, 2026) — Bi-Weekly & Monthly Pay`,
+    description: `Making ${fmtCad(amount)} in ${provName} (${cityLabel}) leaves ${fmtCad(calc.netAnnual)}/year (${fmtCad(calc.netBiweekly)} bi-weekly or ${fmtCad(calc.netMonthly)}/month) after CRA federal tax, ${provName} provincial tax, CPP, and EI.`,
     alternates: {
       canonical: `/global/canada/salary/${slug}`,
     },
   };
 }
 
-export default async function BcSalaryPage({
+export default async function CanadaProvinceSalaryPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const amount = parseBcSlug(slug);
+  const parsed = parseCanadaSlug(slug);
   const canada = getGlobalCountry("canada");
-  if (!amount || !canada) notFound();
+  if (!parsed || !canada) notFound();
 
-  const calc = calculateBcSalary(amount);
+  const { amount, province } = parsed;
+  const isBc = province === "bc";
+  const calc = isBc ? calculateBcSalary(amount) : calculateOntarioSalary(amount);
+  const provName = isBc ? "British Columbia" : "Ontario";
+  const provShort = isBc ? "BC" : "Ontario";
+  const cities = isBc ? "Vancouver, Surrey, Burnaby, or Victoria" : "Toronto, Mississauga, Ottawa, or Waterloo";
   const fmtGross = fmtCad(amount);
 
-  const bcReality =
-    amount <= 75000
+  const localReality = isBc
+    ? amount <= 75000
       ? `On ${fmtGross} (${fmtCad(calc.netMonthly)}/month net), renters in Metro Vancouver often look toward Burnaby, New Westminster, Surrey, or Victoria where 1-bedroom rents sit closer to C$1,900–C$2,250/month rather than Downtown Vancouver's C$2,600+ average.`
       : amount <= 105000
-      ? `${fmtGross} delivers ${fmtCad(calc.netBiweekly)} every two weeks in BC. Because British Columbia has one of the lowest provincial tax rates in Canada on the first C$100k, you actually keep more take-home pay here than on the exact same salary in Québec or Nova Scotia.`
-      : `At ${fmtGross} (${fmtCad(calc.netMonthly)}/month net), you max out both CPP and EI contributions well before December—meaning your late-year paycheques get a noticeable automatic bump. Contributing 10% (${fmtCad(amount * 0.1)}) to an RRSP or FHSA can trigger roughly ${fmtCad(calc.rrsp10PctSavings)} in tax refunds.`;
+      ? `${fmtGross} delivers ${fmtCad(calc.netBiweekly)} every two weeks in BC. Because British Columbia has one of the lowest provincial tax rates in Canada on the first C$100k, you actually keep slightly more take-home pay here than on the exact same salary in Ontario or Québec.`
+      : `At ${fmtGross} (${fmtCad(calc.netMonthly)}/month net), you max out both CPP and EI contributions well before December—meaning your late-year paycheques get a noticeable automatic bump. Contributing 10% (${fmtCad(amount * 0.1)}) to an RRSP or FHSA can trigger roughly ${fmtCad(calc.rrsp10PctSavings)} in tax refunds.`
+    : amount <= 75000
+    ? `At ${fmtGross} (${fmtCad(calc.netMonthly)}/month net), GTA renters often balance Downtown Toronto rents (C$2,350+) against transit-connected areas like North York, Mississauga, Scarborough, or Ottawa where 1-bedroom flats run closer to C$1,900–C$2,150/month.`
+    : amount <= 105000
+    ? `${fmtGross} brings home ${fmtCad(calc.netBiweekly)} every two weeks in Ontario—comfortably above the Toronto full-time median. Using an FHSA (up to C$8,000/yr) or RRSP directly trims your combined Federal + Ontario tax bill.`
+    : `At ${fmtGross} (${fmtCad(calc.netMonthly)}/month net), you max out annual CPP and EI mid-year so your autumn paycheques jump automatically. Putting 10% (${fmtCad(amount * 0.1)}) into an RRSP can generate roughly ${fmtCad(calc.rrsp10PctSavings)} in CRA tax savings.`;
 
   const faqs = [
     {
-      q: `How much is ${fmtGross} after tax in British Columbia in 2026?`,
-      a: `As a salaried T4 employee in BC, ${fmtGross} gross leaves approximately ${fmtCad(calc.netAnnual)} per year after Federal CRA tax, BC provincial tax, CPP, and EI—equal to ${fmtCad(calc.netMonthly)}/month or ${fmtCad(calc.netBiweekly)} bi-weekly.`,
+      q: `How much is ${fmtGross} after tax in ${provName} in 2026?`,
+      a: `As a salaried T4 employee in ${provName}, ${fmtGross} gross leaves approximately ${fmtCad(calc.netAnnual)} per year after Federal CRA tax, ${provShort} provincial tax, CPP, and EI—equal to ${fmtCad(calc.netMonthly)}/month or ${fmtCad(calc.netBiweekly)} bi-weekly.`,
     },
     {
-      q: `How much are CPP and EI deductions on ${fmtGross} in BC?`,
+      q: `How much are CPP and EI deductions on ${fmtGross} in ${provShort}?`,
       a: `Employee CPP (5.95% on earnings above C$3,500 up to the C$71,300 ceiling) comes to ${fmtCad(calc.cpp)}/year, and EI (1.64% up to C$65,700) is ${fmtCad(calc.ei)}/year.`,
     },
     {
-      q: `How can I reduce taxes on ${fmtGross} in British Columbia?`,
-      a: `Contributing to an RRSP or First Home Savings Account (FHSA) deducts directly from your taxable income. A 10% RRSP contribution (${fmtCad(amount * 0.1)}) saves roughly ${fmtCad(calc.rrsp10PctSavings)} in combined Federal + BC tax.`,
+      q: `How can I reduce taxes on ${fmtGross} in ${provName}?`,
+      a: `Contributing to an RRSP or First Home Savings Account (FHSA) deducts directly from your taxable income. A 10% RRSP contribution (${fmtCad(amount * 0.1)}) saves roughly ${fmtCad(calc.rrsp10PctSavings)} in combined Federal + ${provShort} tax.`,
     },
   ];
 
@@ -83,6 +111,9 @@ export default async function BcSalaryPage({
     })),
   };
 
+  const otherProvince: CanadaProvinceSlug = isBc ? "ontario" : "bc";
+  const otherLabel = isBc ? "Ontario (Toronto)" : "BC (Vancouver)";
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <script
@@ -95,22 +126,22 @@ export default async function BcSalaryPage({
         <span>/</span>
         <Link href="/global/canada" className="hover:text-[#1b809e]">Canada Tax Calculator</Link>
         <span>/</span>
-        <span className="font-semibold text-[#2c3e50]">{fmtGross} British Columbia</span>
+        <span className="font-semibold text-[#2c3e50]">{fmtGross} {provName}</span>
       </nav>
 
       <header className="sat-card mb-6 p-6">
         <span className="text-xs font-bold uppercase tracking-wider text-[#1b809e]">
-          🇨🇦 British Columbia (Vancouver &amp; Victoria) &middot; 2026 CRA + BC Paycheque
+          🇨🇦 {provName} ({isBc ? "Vancouver & Victoria" : "Toronto & Ottawa"}) &middot; 2026 CRA + {provShort} Paycheque
         </span>
         <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-[#2c3e50] sm:text-3xl">
-          {fmtGross} After Tax in British Columbia (2026)
+          {fmtGross} After Tax in {provName} (2026)
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-[#2c3e50] sm:text-base">
-          If you make <strong>{fmtGross}</strong> as a T4 employee in British Columbia (Vancouver, Surrey, Burnaby, or
-          Victoria), your estimated net pay is <strong className="text-[#1b809e]">{fmtCad(calc.netAnnual)}/year</strong>{" "}
-          — or <strong className="text-[#1b809e]">{fmtCad(calc.netBiweekly)} bi-weekly</strong> ({fmtCad(calc.netMonthly)}
-          /month). Total deductions (Federal, BC Provincial, CPP, and EI) are <strong>{fmtCad(calc.totalDeductions)}</strong>{" "}
-          ({calc.effectiveRate.toFixed(1)}% effective rate).
+          If you make <strong>{fmtGross}</strong> as a T4 employee in {provName} ({cities}), your estimated net pay is{" "}
+          <strong className="text-[#1b809e]">{fmtCad(calc.netAnnual)}/year</strong> — or{" "}
+          <strong className="text-[#1b809e]">{fmtCad(calc.netBiweekly)} bi-weekly</strong> ({fmtCad(calc.netMonthly)}
+          /month). Total deductions (Federal, {provShort} Provincial, CPP, and EI) are{" "}
+          <strong>{fmtCad(calc.totalDeductions)}</strong> ({calc.effectiveRate.toFixed(1)}% effective rate).
         </p>
 
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -137,11 +168,11 @@ export default async function BcSalaryPage({
         </div>
       </header>
 
-      <AdSlot slotId="prog-bc-top" format="horizontal" />
+      <AdSlot slotId={`prog-${province}-top`} format="horizontal" />
 
       <div className="mb-8 grid gap-6 lg:grid-cols-12">
         <section className="sat-card p-6 lg:col-span-7">
-          <h2 className="text-lg font-bold text-[#2c3e50]">2026 BC Paycheque Breakdown ({fmtGross})</h2>
+          <h2 className="text-lg font-bold text-[#2c3e50]">2026 {provShort} Paycheque Breakdown ({fmtGross})</h2>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead>
@@ -166,7 +197,7 @@ export default async function BcSalaryPage({
                   <td className="py-2.5 text-right text-[#5a6272]">-{fmtCad(calc.federalTax / 26)}</td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 text-[#5a6272]">BC Provincial Tax</td>
+                  <td className="py-2.5 text-[#5a6272]">{provShort} Provincial Tax</td>
                   <td className="py-2.5 text-right text-[#d9480f]">-{fmtCad(calc.bcProvincialTax)}</td>
                   <td className="py-2.5 text-right text-[#5a6272]">-{fmtCad(calc.bcProvincialTax / 12)}</td>
                   <td className="py-2.5 text-right text-[#5a6272]">-{fmtCad(calc.bcProvincialTax / 26)}</td>
@@ -194,25 +225,33 @@ export default async function BcSalaryPage({
           </div>
         </section>
 
-        <aside className="sat-card p-6 lg:col-span-5">
-          <h2 className="text-lg font-bold text-[#2c3e50]">Living on {fmtGross} in Vancouver &amp; BC</h2>
-          <p className="mt-2.5 text-sm leading-relaxed text-[#5a6272]">{bcReality}</p>
-          <p className="mt-3 text-xs leading-relaxed text-[#5a6272]">
-            Switching between salaried T4, freelance T4A, or T2125 business income? Use the live calculator below to
-            compare BC against Ontario, Alberta, and Québec.
-          </p>
+        <aside className="sat-card flex flex-col justify-between p-6 lg:col-span-5">
+          <div>
+            <h2 className="text-lg font-bold text-[#2c3e50]">
+              Living on {fmtGross} in {isBc ? "Vancouver & BC" : "Toronto & Ontario"}
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-[#5a6272]">{localReality}</p>
+          </div>
+          <div className="mt-4 border-t border-[#eff3f7] pt-3">
+            <Link
+              href={`/global/canada/salary/${amount}-${otherProvince}`}
+              className="rounded bg-[#eff3f7] px-3 py-1.5 text-xs font-bold text-[#1b809e] hover:bg-[#eaf4fa]"
+            >
+              Compare {fmtGross} in {otherLabel} &rarr;
+            </Link>
+          </div>
         </aside>
       </div>
 
       <section className="mb-8">
         <h2 className="mb-3 text-lg font-bold text-[#2c3e50]">
-          Interactive BC / Canada Tax Calculator (Pre-loaded with {fmtGross})
+          Interactive {provShort} / Canada Tax Calculator (Pre-loaded with {fmtGross})
         </h2>
-        <GlobalTaxCalculator country={canada} initialGross={amount} initialRegionId="bc" />
+        <GlobalTaxCalculator country={canada} initialGross={amount} initialRegionId={province} />
       </section>
 
       <section className="sat-card mb-8 p-6">
-        <h2 className="text-lg font-bold text-[#2c3e50]">British Columbia Salary FAQs</h2>
+        <h2 className="text-lg font-bold text-[#2c3e50]">{provName} Salary FAQs</h2>
         <div className="mt-4 space-y-4">
           {faqs.map((f) => (
             <div key={f.q} className="border-b border-[#eff3f7] pb-3 last:border-b-0 last:pb-0">
@@ -224,15 +263,15 @@ export default async function BcSalaryPage({
       </section>
 
       <section className="sat-card p-5">
-        <h2 className="text-sm font-bold text-[#2c3e50]">Other British Columbia Salary Breakdowns</h2>
+        <h2 className="text-sm font-bold text-[#2c3e50]">Other {provName} Salary Breakdowns</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {BC_SALARY_TIERS.filter((t) => t !== amount).map((tier) => (
             <Link
               key={tier}
-              href={`/global/canada/salary/${tier}-bc`}
+              href={`/global/canada/salary/${tier}-${province}`}
               className="rounded border border-[#dee2e6] bg-[#f3f7fb] px-3 py-1.5 text-xs font-semibold text-[#2c3e50] hover:border-[#1b809e] hover:text-[#1b809e]"
             >
-              {fmtCad(tier)} in BC
+              {fmtCad(tier)} in {provShort}
             </Link>
           ))}
         </div>

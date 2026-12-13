@@ -2,7 +2,13 @@ import type { MetadataRoute } from "next";
 import { US_STATES } from "@/data/usStates";
 import { GLOBAL_COUNTRIES } from "@/data/globalCountries";
 import { EDITORIAL_GUIDES } from "@/data/guides";
-import { getAllUsSalarySlugs, SYDNEY_SALARY_TIERS, BC_SALARY_TIERS } from "@/data/salaryPages";
+import {
+  getAllUsSalarySlugs,
+  SYDNEY_SALARY_TIERS,
+  BC_SALARY_TIERS,
+  ONTARIO_SALARY_TIERS,
+  LONDON_SALARY_TIERS,
+} from "@/data/salaryPages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tallyrio.com";
@@ -90,6 +96,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.84,
   }));
 
+  const ontarioPages: MetadataRoute.Sitemap = ONTARIO_SALARY_TIERS.map((amt) => ({
+    url: `${baseUrl}/global/canada/salary/${amt}-ontario`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.84,
+  }));
+
+  const londonPages: MetadataRoute.Sitemap = LONDON_SALARY_TIERS.map((amt) => ({
+    url: `${baseUrl}/global/uk/salary/${amt}-london`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
   return [
     ...corePages,
     ...globalPages,
@@ -101,5 +121,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...usSalaryPages,
     ...sydneyPages,
     ...bcPages,
+    ...ontarioPages,
+    ...londonPages,
   ];
 }

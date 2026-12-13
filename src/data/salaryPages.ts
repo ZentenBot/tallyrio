@@ -17,6 +17,8 @@ export const TOP_US_STATE_SLUGS = [
 
 export const SYDNEY_SALARY_TIERS = [70000, 85000, 100000, 120000, 150000, 180000] as const;
 export const BC_SALARY_TIERS = [60000, 75000, 85000, 100000, 120000, 150000] as const;
+export const ONTARIO_SALARY_TIERS = [60000, 75000, 85000, 100000, 120000, 150000] as const;
+export const LONDON_SALARY_TIERS = [35000, 45000, 55000, 65000, 80000, 100000, 125000] as const;
 
 export interface UsSalaryBreakdown {
   gross: number;
@@ -332,5 +334,92 @@ export function calculateBcSalary(gross: number): BcSalaryBreakdown {
     netWeekly: netAnnual / 52,
     effectiveRate: gross > 0 ? (totalDeductions / gross) * 100 : 0,
     rrsp10PctSavings,
+  };
+}
+
+
+// --- ONTARIO / TORONTO (CANADA) STATIC ENGINE ---
+export function calculateOntarioSalary(gross: number): BcSalaryBreakdown {
+  const taxable = Math.max(0, gross - 16129);
+  const b1 = Math.min(taxable, 57375) * 0.15;
+  const b2 = Math.min(Math.max(0, taxable - 57375), 57375) * 0.205;
+  const b3 = Math.min(Math.max(0, taxable - 114750), 63000) * 0.26;
+  const b4 = Math.max(0, taxable - 177750) * 0.29;
+  const federalTax = b1 + b2 + b3 + b4;
+
+  // Ontario progressive approximation matching GlobalTaxCalculator (~9.15% eff. prov. on taxable)
+  const ontarioProvincialTax = taxable * 0.0915;
+  const pensionable = Math.max(0, Math.min(gross, 71300) - 3500);
+  const cpp = pensionable * 0.0595;
+  const ei = Math.min(gross, 65700) * 0.0164;
+
+  const totalDeductions = federalTax + ontarioProvincialTax + cpp + ei;
+  const netAnnual = Math.max(0, gross - totalDeductions);
+  const marginalCombined = gross > 130000 ? 0.36 : gross > 73500 ? 0.3 : 0.24;
+  const rrsp10PctSavings = Math.round(gross * 0.1 * marginalCombined);
+
+  return {
+    gross,
+    federalTax,
+    bcProvincialTax: ontarioProvincialTax,
+    cpp,
+    ei,
+    totalDeductions,
+    netAnnual,
+    netMonthly: netAnnual / 12,
+    netBiweekly: netAnnual / 26,
+    netWeekly: netAnnual / 52,
+    effectiveRate: gross > 0 ? (totalDeductions / gross) * 100 : 0,
+    rrsp10PctSavings,
+  };
+}
+
+// --- LONDON / UK (HMRC 2026/27 PAYE) STATIC ENGINE ---
+export interface LondonSalaryBreakdown {
+  gross: number;
+  personalAllowance: number;
+  incomeTax: number;
+  nationalInsurance: number;
+  totalTax: number;
+  netAnnual: number;
+  netMonthly: number;
+  netWeekly: number;
+  effectiveRate: number;
+  marginalRate: number;
+  pension5PctTaxSavings: number;
+}
+
+export function calculateLondonSalary(gross: number): LondonSalaryBreakdown {
+  const personalAllowance =
+    gross > 100000 ? Math.max(0, 12570 - (gross - 100000) * 0.5) : 12570;
+  const taxable = Math.max(0, gross - personalAllowance);
+  const basicSlice = Math.min(taxable, 37700);
+  const higherSlice = Math.min(Math.max(0, taxable - 37700), 74870);
+  const addSlice = Math.max(0, taxable - 112570);
+  const incomeTax = basicSlice * 0.2 + higherSlice * 0.4 + addSlice * 0.45;
+
+  // Class 1 Employee National Insurance (8% £12,570–£50,270, 2% above £50,270)
+  const niLower = Math.max(0, Math.min(gross, 50270) - 12570) * 0.08;
+  const niUpper = Math.max(0, gross - 50270) * 0.02;
+  const nationalInsurance = niLower + niUpper;
+
+  const totalTax = incomeTax + nationalInsurance;
+  const netAnnual = Math.max(0, gross - totalTax);
+  const marginalRate =
+    gross > 125140 ? 45 : gross > 100000 ? 60 : gross > 50270 ? 40 : 20;
+  const pension5PctTaxSavings = Math.round(gross * 0.05 * (marginalRate / 100));
+
+  return {
+    gross,
+    personalAllowance,
+    incomeTax,
+    nationalInsurance,
+    totalTax,
+    netAnnual,
+    netMonthly: netAnnual / 12,
+    netWeekly: netAnnual / 52,
+    effectiveRate: gross > 0 ? (totalTax / gross) * 100 : 0,
+    marginalRate,
+    pension5PctTaxSavings,
   };
 }
