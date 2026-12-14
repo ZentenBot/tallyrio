@@ -6,6 +6,20 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      { source: "/about-us", destination: "/about", permanent: true },
+      { source: "/team", destination: "/about", permanent: true },
+      { source: "/contact-us", destination: "/contact", permanent: true },
+      { source: "/help", destination: "/contact", permanent: true },
+      { source: "/support", destination: "/contact", permanent: true },
+      { source: "/privacy", destination: "/privacy-policy", permanent: true },
+      { source: "/legal", destination: "/terms", permanent: true },
+      { source: "/impressum", destination: "/terms", permanent: true },
+      { source: "/imprint", destination: "/terms", permanent: true },
+      { source: "/terms-of-service", destination: "/terms", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
