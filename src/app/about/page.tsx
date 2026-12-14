@@ -55,7 +55,15 @@ export default function AboutPage() {
         </p>
 
         <p className="pt-2 text-xs text-[#5a6272]">
-          Questions, corrections, or embed requests? Email{" "}
+          Explore our complete tool directory on{" "}
+          <Link href="/what-we-offer" className="font-semibold text-[#1b809e] underline">
+            What We Offer
+          </Link>
+          , browse answers on our{" "}
+          <Link href="/faq" className="font-semibold text-[#1b809e] underline">
+            2026 FAQ
+          </Link>
+          , email{" "}
           <a href="mailto:support@tallyrio.com" className="font-semibold text-[#1b809e] underline">
             support@tallyrio.com
           </a>{" "}

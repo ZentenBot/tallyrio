@@ -18,6 +18,13 @@ const nextConfig: NextConfig = {
       { source: "/impressum", destination: "/terms", permanent: true },
       { source: "/imprint", destination: "/terms", permanent: true },
       { source: "/terms-of-service", destination: "/terms", permanent: true },
+      { source: "/faqs", destination: "/faq", permanent: true },
+      { source: "/questions", destination: "/faq", permanent: true },
+      { source: "/services", destination: "/what-we-offer", permanent: true },
+      { source: "/features", destination: "/what-we-offer", permanent: true },
+      { source: "/tools", destination: "/what-we-offer", permanent: true },
+      { source: "/calculators", destination: "/what-we-offer", permanent: true },
+      { source: "/offerings", destination: "/what-we-offer", permanent: true },
     ];
   },
   async headers() {

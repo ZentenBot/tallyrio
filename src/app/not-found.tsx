@@ -31,6 +31,18 @@ export default function NotFound() {
           Go to Homepage
         </Link>
         <Link
+          href="/what-we-offer"
+          className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+        >
+          What We Offer
+        </Link>
+        <Link
+          href="/faq"
+          className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+        >
+          2026 FAQ
+        </Link>
+        <Link
           href="/contact"
           className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
         >

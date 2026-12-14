@@ -72,6 +72,8 @@ export default function Footer() {
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-white">{t("footer_legal")}</h3>
             <ul className="mt-3 space-y-2 text-xs">
+              <li><Link href="/what-we-offer" className="text-slate-300 hover:text-[#f2690d] transition">What We Offer</Link></li>
+              <li><Link href="/faq" className="text-slate-300 hover:text-[#f2690d] transition">FAQ (2026)</Link></li>
               <li><Link href="/compare" className="text-slate-300 hover:text-[#f2690d] transition">2026 Comparisons</Link></li>
               <li><Link href="/blog" className="text-slate-300 hover:text-[#f2690d] transition">{lang === "fr" ? "Blog & Guides" : "Blog & Guides"}</Link></li>
               <li><Link href="/about" className="text-slate-400 hover:text-[#f2690d] transition">{t("about")}</Link></li>
