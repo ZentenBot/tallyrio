@@ -99,7 +99,6 @@ export default function GreenRoiCalculator() {
           calculatorTitle={tab === "solar" ? `Solar ROI - ${state.name}` : `EV vs Gas - ${state.name}`}
           shareQuery={{ tab, state: stateSlug }}
           csvRows={csvRows}
-          onSaveHistory={() => {}}
           embedPath="/green"
         />
       </div>

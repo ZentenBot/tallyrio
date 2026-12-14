@@ -85,7 +85,6 @@ export default function CreatorCalculator() {
           calculatorTitle={`Creator Earnings - ${platform.name}`}
           shareQuery={{ platform: platformId, niche: nicheId, vol: effectiveVolume }}
           csvRows={csvRows}
-          onSaveHistory={() => {}}
           embedPath="/creator"
         />
       </div>
@@ -135,11 +134,11 @@ export default function CreatorCalculator() {
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700">Brand Sponsors / Month</label>
-              <input type="number" min={0} max={20} value={sponsorDealsPerMo} onChange={(e) => setSponsorDealsPerMo(Math.max(0, Number(e.target.value)))} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+              <input type="number" min={0} max={50} value={sponsorDealsPerMo} onChange={(e) => setSponsorDealsPerMo(Math.min(50, Math.max(0, Number(e.target.value) || 0)))} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-700">Tax Set-Aside (%)</label>
-              <input type="number" min={0} max={50} value={taxRatePct} onChange={(e) => setTaxRatePct(Math.max(0, Number(e.target.value)))} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+              <input type="number" min={0} max={70} value={taxRatePct} onChange={(e) => setTaxRatePct(Math.min(70, Math.max(0, Number(e.target.value) || 0)))} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
             </div>
           </div>
 

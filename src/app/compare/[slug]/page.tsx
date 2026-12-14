@@ -217,12 +217,21 @@ export default async function CompareDetailPage({
   }
 
   if (key === "w2-vs-1099-tax") {
-    const w2Rows = [
-      { gross: 75000, w2Net: 59100, c1099NetNoExp: 54900, breakEven1099: 91500 },
-      { gross: 100000, w2Net: 76350, c1099NetNoExp: 70950, breakEven1099: 122000 },
-      { gross: 125000, w2Net: 92900, c1099NetNoExp: 86600, breakEven1099: 152500 },
-      { gross: 150000, w2Net: 109450, c1099NetNoExp: 102200, breakEven1099: 182000 },
-    ];
+    const w2Rows = [75000, 100000, 125000, 150000].map((gross) => {
+      const w2 = calculateUsSalaryStatic(gross, tx, "single", 0);
+      // 1099 on same gross (0% state tax, 15.3% SE on 92.35%, 50% SE deduction + 20% QBI)
+      const seTaxable = gross * 0.9235;
+      const ss = Math.min(seTaxable, 184500) * 0.124;
+      const med = seTaxable * 0.029;
+      const se = ss + med;
+      const halfSe = se * 0.5;
+      const qbi = Math.max(0, (gross - halfSe) * 0.2);
+      const fedTaxable = Math.max(0, gross - halfSe - 16100 - qbi);
+      const c1099Fed = calculateUsSalaryStatic(fedTaxable + 16100, tx, "single", 0).federalTax;
+      const c1099NetNoExp = Math.max(0, gross - se - c1099Fed);
+      const breakEven1099 = Math.round((gross * 1.22) / 500) * 500;
+      return { gross, w2Net: w2.netAnnual, c1099NetNoExp, breakEven1099 };
+    });
 
     return (
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">

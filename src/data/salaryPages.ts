@@ -1,4 +1,11 @@
 import { US_STATES, USStateData } from "@/data/usStates";
+import {
+  computeFederalTax2026,
+  computeStateTax2026,
+  computeCanadaFederalTax2026,
+  computeCanadaProvincialTax2026,
+  US_2026_CONSTANTS,
+} from "@/lib/usTax2026";
 
 export const US_SALARY_TIERS = [50000, 60000, 65000, 75000, 85000, 100000, 120000, 150000] as const;
 
@@ -44,48 +51,15 @@ export function calculateUsSalaryStatic(
   filing: "single" | "married" = "single",
   k401Pct = 0
 ): UsSalaryBreakdown {
-  const k401 = Math.min(24500, gross * (k401Pct / 100));
-  const ssTax = Math.min(gross, 184500) * 0.062;
+  const k401 = Math.min(US_2026_CONSTANTS.k401Limit, gross * (k401Pct / 100));
+  const ssTax = Math.min(gross, US_2026_CONSTANTS.ssWageCap) * 0.062;
   const medicareTax =
     gross * 0.0145 + Math.max(0, gross - (filing === "married" ? 250000 : 200000)) * 0.009;
 
-  const standardDeduction = filing === "married" ? 32200 : 16100;
+  const standardDeduction = US_2026_CONSTANTS.standardDeduction[filing];
   const federalTaxable = Math.max(0, gross - k401 - standardDeduction);
-
-  const brackets =
-    filing === "married"
-      ? [
-          [23850, 0.1],
-          [96950, 0.12],
-          [206700, 0.22],
-          [394600, 0.24],
-          [501050, 0.32],
-          [751600, 0.35],
-          [Infinity, 0.37],
-        ]
-      : [
-          [11925, 0.1],
-          [48475, 0.12],
-          [103350, 0.22],
-          [197300, 0.24],
-          [250525, 0.32],
-          [626350, 0.35],
-          [Infinity, 0.37],
-        ];
-
-  let federalTax = 0;
-  let prev = 0;
-  let marginalFederalRate = 10;
-  for (const [limit, rate] of brackets) {
-    if (federalTaxable <= prev) break;
-    const slice = Math.min(federalTaxable, limit) - prev;
-    federalTax += slice * rate;
-    marginalFederalRate = Math.round(rate * 100);
-    prev = limit;
-  }
-
-  const stateTaxable = Math.max(0, gross - k401 - standardDeduction * 0.5);
-  const stateTax = state.hasNoIncomeTax ? 0 : stateTaxable * (state.stateIncomeTaxRate / 100);
+  const { tax: federalTax, marginalRate: marginalFederalRate } = computeFederalTax2026(federalTaxable, filing);
+  const stateTax = computeStateTax2026(Math.max(0, gross - k401), state, filing);
   const totalTax = federalTax + ssTax + medicareTax + stateTax;
   const netAnnual = Math.max(0, gross - k401 - totalTax);
 
@@ -303,22 +277,15 @@ export interface BcSalaryBreakdown {
 }
 
 export function calculateBcSalary(gross: number): BcSalaryBreakdown {
-  const taxable = Math.max(0, gross - 16129);
-  const b1 = Math.min(taxable, 57375) * 0.15;
-  const b2 = Math.min(Math.max(0, taxable - 57375), 57375) * 0.205;
-  const b3 = Math.min(Math.max(0, taxable - 114750), 63000) * 0.26;
-  const b4 = Math.max(0, taxable - 177750) * 0.29;
-  const federalTax = b1 + b2 + b3 + b4;
-
-  // BC progressive approximation matching GlobalTaxCalculator (~8.5% eff. prov. on taxable)
-  const bcProvincialTax = taxable * 0.085;
+  const federalTax = computeCanadaFederalTax2026(gross);
+  const bcProvincialTax = computeCanadaProvincialTax2026(gross, "bc", 8.5);
   const pensionable = Math.max(0, Math.min(gross, 71300) - 3500);
   const cpp = pensionable * 0.0595;
   const ei = Math.min(gross, 65700) * 0.0164;
 
   const totalDeductions = federalTax + bcProvincialTax + cpp + ei;
   const netAnnual = Math.max(0, gross - totalDeductions);
-  const marginalCombined = gross > 130000 ? 0.345 : gross > 73500 ? 0.29 : 0.235;
+  const marginalCombined = gross > 130000 ? 0.38 : gross > 98560 ? 0.31 : gross > 58523 ? 0.282 : 0.1906;
   const rrsp10PctSavings = Math.round(gross * 0.1 * marginalCombined);
 
   return {
@@ -340,22 +307,15 @@ export function calculateBcSalary(gross: number): BcSalaryBreakdown {
 
 // --- ONTARIO / TORONTO (CANADA) STATIC ENGINE ---
 export function calculateOntarioSalary(gross: number): BcSalaryBreakdown {
-  const taxable = Math.max(0, gross - 16129);
-  const b1 = Math.min(taxable, 57375) * 0.15;
-  const b2 = Math.min(Math.max(0, taxable - 57375), 57375) * 0.205;
-  const b3 = Math.min(Math.max(0, taxable - 114750), 63000) * 0.26;
-  const b4 = Math.max(0, taxable - 177750) * 0.29;
-  const federalTax = b1 + b2 + b3 + b4;
-
-  // Ontario progressive approximation matching GlobalTaxCalculator (~9.15% eff. prov. on taxable)
-  const ontarioProvincialTax = taxable * 0.0915;
+  const federalTax = computeCanadaFederalTax2026(gross);
+  const ontarioProvincialTax = computeCanadaProvincialTax2026(gross, "ontario", 9.15);
   const pensionable = Math.max(0, Math.min(gross, 71300) - 3500);
   const cpp = pensionable * 0.0595;
   const ei = Math.min(gross, 65700) * 0.0164;
 
   const totalDeductions = federalTax + ontarioProvincialTax + cpp + ei;
   const netAnnual = Math.max(0, gross - totalDeductions);
-  const marginalCombined = gross > 130000 ? 0.36 : gross > 73500 ? 0.3 : 0.24;
+  const marginalCombined = gross > 130000 ? 0.37 : gross > 105775 ? 0.316 : gross > 58523 ? 0.2965 : 0.1905;
   const rrsp10PctSavings = Math.round(gross * 0.1 * marginalCombined);
 
   return {

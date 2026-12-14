@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { GlobalCountryConfig, GlobalCountrySlug } from "@/data/globalCountries";
+import { computeCanadaFederalTax2026, computeCanadaProvincialTax2026 } from "@/lib/usTax2026";
 import DonutChart from "@/components/DonutChart";
 import CalculatorToolbar from "@/components/CalculatorToolbar";
 import { useI18n } from "@/context/I18nContext";
@@ -42,7 +43,8 @@ function calculateCountryTax(
   gross: number,
   expenses: number,
   regionExtraPct: number,
-  mode: GlobalIncomeMode
+  mode: GlobalIncomeMode,
+  regionId = ""
 ) {
   const effectiveExpenses = mode === "salaried" ? 0 : expenses;
   const netProfit = Math.max(0, gross - effectiveExpenses);
@@ -88,16 +90,11 @@ function calculateCountryTax(
       regionalOrSuper = taxable * (regionExtraPct / 100);
     }
   } else if (country.slug === "canada") {
-    primaryLabel = "Federal Tax (CRA)";
+    primaryLabel = "Federal Tax (CRA 14%–33%)";
     secondaryLabel = mode === "salaried" ? "CPP/QPP (5.95%) + EI (1.64%)" : "CPP / QPP (Self-Employed 11.9%)";
-    regionalLabel = "Provincial Tax";
+    regionalLabel = "Provincial Tax (Progressive)";
 
-    const taxable = Math.max(0, netProfit - 16129);
-    const b1 = Math.min(taxable, 57375) * 0.15;
-    const b2 = Math.min(Math.max(0, taxable - 57375), 57375) * 0.205;
-    const b3 = Math.min(Math.max(0, taxable - 114750), 63000) * 0.26;
-    const b4 = Math.max(0, taxable - 177750) * 0.29;
-    primaryTax = b1 + b2 + b3 + b4;
+    primaryTax = computeCanadaFederalTax2026(netProfit);
 
     const pensionable = Math.max(0, Math.min(netProfit, 71300) - 3500);
     if (mode === "salaried") {
@@ -107,7 +104,7 @@ function calculateCountryTax(
     } else {
       socialOrSecondary = pensionable * 0.119;
     }
-    regionalOrSuper = taxable * (regionExtraPct / 100);
+    regionalOrSuper = computeCanadaProvincialTax2026(netProfit, regionId, regionExtraPct);
   } else {
     // Australia
     if (mode === "business") {
@@ -173,7 +170,7 @@ export default function GlobalTaxCalculator({
     country.regions?.find((r) => r.id === regionId) || country.regions?.[0];
 
   const res = useMemo(
-    () => calculateCountryTax(country, gross, expenses, activeRegion?.extraRatePct || 0, mode),
+    () => calculateCountryTax(country, gross, expenses, activeRegion?.extraRatePct || 0, mode, activeRegion?.id || ""),
     [country, gross, expenses, activeRegion, mode]
   );
 

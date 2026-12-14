@@ -58,7 +58,6 @@ export default function HourlyToSalaryCalculator() {
           calculatorTitle={`$${hourlyRate}/hr After Tax in ${state.name}`}
           shareQuery={{ rate: hourlyRate, hrs: hoursPerWeek, state: stateSlug }}
           csvRows={csvRows}
-          onSaveHistory={() => {}}
           embedPath="/hourly-to-salary"
         />
       </div>

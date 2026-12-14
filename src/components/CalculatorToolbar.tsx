@@ -14,7 +14,7 @@ interface CalculatorToolbarProps {
   calculatorTitle: string;
   shareQuery: Record<string, string | number>;
   csvRows: CsvRow[];
-  onSaveHistory: () => void;
+  onSaveHistory?: () => void;
   embedPath: string;
 }
 
@@ -61,6 +61,7 @@ export default function CalculatorToolbar({
   };
 
   const handleSave = () => {
+    if (!onSaveHistory) return;
     onSaveHistory();
     setSavedToast(true);
     setTimeout(() => setSavedToast(false), 1800);
@@ -78,7 +79,17 @@ export default function CalculatorToolbar({
           className="inline-flex items-center gap-1.5 rounded-lg border border-[#dee2e6] bg-white px-3 py-1.5 text-xs font-semibold text-[#2c3e50] hover:bg-[#f3f7fb] transition"
         >
           {copiedShare ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Share2 className="h-3.5 w-3.5" />}
-          {copiedShare ? (lang === "fr" ? "Lien Copié !" : "Link Copied!") : (lang === "fr" ? "Partager" : "Share Link")}
+          {copiedShare
+            ? lang === "fr"
+              ? "Lien Copié !"
+              : lang === "es"
+              ? "¡Enlace Copiado!"
+              : "Link Copied!"
+            : lang === "fr"
+            ? "Partager"
+            : lang === "es"
+            ? "Compartir"
+            : "Share Link"}
         </button>
 
         <button
@@ -87,7 +98,7 @@ export default function CalculatorToolbar({
           className="inline-flex items-center gap-1.5 rounded-lg border border-[#dee2e6] bg-white px-3 py-1.5 text-xs font-semibold text-[#2c3e50] hover:bg-[#f3f7fb] transition"
         >
           <Download className="h-3.5 w-3.5" />
-          {lang === "fr" ? "Exporter CSV" : "Export CSV"}
+          {lang === "fr" ? "Exporter CSV" : lang === "es" ? "Exportar CSV" : "Export CSV"}
         </button>
 
         <button
@@ -96,17 +107,29 @@ export default function CalculatorToolbar({
           className="inline-flex items-center gap-1.5 rounded-lg border border-[#dee2e6] bg-white px-3 py-1.5 text-xs font-semibold text-[#2c3e50] hover:bg-[#f3f7fb] transition"
         >
           <Printer className="h-3.5 w-3.5" />
-          {lang === "fr" ? "PDF / Imprimer" : "Save PDF"}
+          {lang === "fr" ? "PDF / Imprimer" : lang === "es" ? "Guardar PDF" : "Save PDF"}
         </button>
 
-        <button
-          type="button"
-          onClick={handleSave}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#dee2e6] bg-white px-3 py-1.5 text-xs font-semibold text-[#2c3e50] hover:bg-[#f3f7fb] transition"
-        >
-          {savedToast ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <BookmarkPlus className="h-3.5 w-3.5" />}
-          {savedToast ? (lang === "fr" ? "Enregistré !" : "Saved Locally!") : (lang === "fr" ? "Sauvegarder" : "Save Scenario")}
-        </button>
+        {onSaveHistory && (
+          <button
+            type="button"
+            onClick={handleSave}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#dee2e6] bg-white px-3 py-1.5 text-xs font-semibold text-[#2c3e50] hover:bg-[#f3f7fb] transition"
+          >
+            {savedToast ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <BookmarkPlus className="h-3.5 w-3.5" />}
+            {savedToast
+              ? lang === "fr"
+                ? "Enregistré !"
+                : lang === "es"
+                ? "¡Guardado!"
+                : "Saved Locally!"
+              : lang === "fr"
+              ? "Sauvegarder"
+              : lang === "es"
+              ? "Guardar"
+              : "Save Scenario"}
+          </button>
+        )}
 
         <button
           type="button"
@@ -114,7 +137,7 @@ export default function CalculatorToolbar({
           className="inline-flex items-center gap-1.5 rounded-lg border border-[#1b809e]/30 bg-[#eaf4fa] px-3 py-1.5 text-xs font-semibold text-[#1b809e] hover:bg-[#d8edf8] transition"
         >
           <Code2 className="h-3.5 w-3.5" />
-          {lang === "fr" ? "Intégrer" : "Embed Widget"}
+          {lang === "fr" ? "Intégrer" : lang === "es" ? "Incrustar" : "Embed Widget"}
         </button>
       </div>
 

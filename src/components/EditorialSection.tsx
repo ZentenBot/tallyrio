@@ -45,6 +45,14 @@ export default function EditorialSection({
     })),
   };
 
+  const currencyByPath = urlPath.includes("/global/uk")
+    ? "GBP"
+    : urlPath.includes("/global/canada") || urlPath.includes("/fr/impot-canada")
+    ? "CAD"
+    : urlPath.includes("/global/australia")
+    ? "AUD"
+    : "USD";
+
   const appSchema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -55,7 +63,7 @@ export default function EditorialSection({
     offers: {
       "@type": "Offer",
       price: "0",
-      priceCurrency: "USD",
+      priceCurrency: currencyByPath,
     },
   };
 
@@ -75,7 +83,11 @@ export default function EditorialSection({
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="sat-card p-6">
           <h2 className="text-lg font-bold text-[#2c3e50]">
-            {lang === "fr" ? "Méthodologie & Formules" : "How This Calculator Works (Formula & Methodology)"}
+            {lang === "fr"
+              ? "Méthodologie & Formules"
+              : lang === "es"
+              ? "Metodología y Fórmulas"
+              : "How This Calculator Works (Formula & Methodology)"}
           </h2>
           <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#5a6272]">
             {methodology.map((line, i) => (
@@ -102,7 +114,11 @@ export default function EditorialSection({
 
       <div className="sat-card p-6">
         <h2 className="text-lg font-bold text-[#2c3e50]">
-          {lang === "fr" ? "Questions Fréquentes (FAQ)" : "Frequently Asked Questions"}
+          {lang === "fr"
+            ? "Questions Fréquentes (FAQ)"
+            : lang === "es"
+            ? "Preguntas Frecuentes (FAQ)"
+            : "Frequently Asked Questions"}
         </h2>
         <div className="mt-4 divide-y divide-[#eff3f7]">
           {faqs.map((faq, idx) => (
@@ -119,7 +135,11 @@ export default function EditorialSection({
 
       <div className="no-print">
         <h3 className="text-sm font-bold uppercase tracking-wider text-[#5a6272]">
-          {lang === "fr" ? "Découvrir d'Autres Calculateurs TallyRio" : "Explore More TallyRio Suites"}
+          {lang === "fr"
+            ? "Découvrir d'Autres Calculateurs TallyRio"
+            : lang === "es"
+            ? "Explorar Más Calculadoras de TallyRio"
+            : "Explore More TallyRio Suites"}
         </h3>
         <div className="mt-3 grid gap-4 sm:grid-cols-3">
           {related.map((item) => (

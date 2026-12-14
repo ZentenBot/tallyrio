@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { US_STATES, USStateData } from "@/data/usStates";
+import { computeFederalTax2026, computeStateTax2026, US_2026_CONSTANTS } from "@/lib/usTax2026";
 import DonutChart from "@/components/DonutChart";
 import CalculatorToolbar from "@/components/CalculatorToolbar";
 import { Plus, Minus, ChevronDown, ChevronUp } from "lucide-react";
@@ -19,61 +20,20 @@ function computeW2SalaryTax(
   state: USStateData
 ) {
   const totalGross = Math.max(0, annualGross + bonusAnnual);
-  const k401Contribution = Math.min(24500, totalGross * (k401Pct / 100));
+  const k401Contribution = Math.min(US_2026_CONSTANTS.k401Limit, totalGross * (k401Pct / 100));
   const annualHealth = Math.max(0, healthMonthly * 12);
   const preTaxDeductions = k401Contribution + annualHealth;
 
   // FICA applies to gross minus Section 125 health (401k is still FICA-taxable)
   const ficaWages = Math.max(0, totalGross - annualHealth);
-  const ssTax = Math.min(ficaWages, 184500) * 0.062;
+  const ssTax = Math.min(ficaWages, US_2026_CONSTANTS.ssWageCap) * 0.062;
   const medicareTax =
     ficaWages * 0.0145 + Math.max(0, ficaWages - (filing === "married" ? 250000 : 200000)) * 0.009;
 
-  const standardDeduction = filing === "married" ? 32200 : filing === "hoh" ? 24150 : 16100;
+  const standardDeduction = US_2026_CONSTANTS.standardDeduction[filing];
   const federalTaxable = Math.max(0, totalGross - preTaxDeductions - standardDeduction);
-
-  const brackets =
-    filing === "married"
-      ? [
-          [23850, 0.1],
-          [96950, 0.12],
-          [206700, 0.22],
-          [394600, 0.24],
-          [501050, 0.32],
-          [751600, 0.35],
-          [Infinity, 0.37],
-        ]
-      : filing === "hoh"
-      ? [
-          [17000, 0.1],
-          [64850, 0.12],
-          [103350, 0.22],
-          [197300, 0.24],
-          [250500, 0.32],
-          [626350, 0.35],
-          [Infinity, 0.37],
-        ]
-      : [
-          [11925, 0.1],
-          [48475, 0.12],
-          [103350, 0.22],
-          [197300, 0.24],
-          [250525, 0.32],
-          [626350, 0.35],
-          [Infinity, 0.37],
-        ];
-
-  let federalTax = 0;
-  let prev = 0;
-  for (const [limit, rate] of brackets) {
-    if (federalTaxable <= prev) break;
-    const slice = Math.min(federalTaxable, limit) - prev;
-    federalTax += slice * rate;
-    prev = limit;
-  }
-
-  const stateTaxable = Math.max(0, totalGross - preTaxDeductions - standardDeduction * 0.5);
-  const stateTax = state.hasNoIncomeTax ? 0 : stateTaxable * (state.stateIncomeTaxRate / 100);
+  const { tax: federalTax } = computeFederalTax2026(federalTaxable, filing);
+  const stateTax = computeStateTax2026(Math.max(0, totalGross - preTaxDeductions), state, filing);
 
   const totalTax = federalTax + ssTax + medicareTax + stateTax;
   const takeHome = Math.max(0, totalGross - preTaxDeductions - totalTax);

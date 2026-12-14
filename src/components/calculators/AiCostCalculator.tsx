@@ -49,7 +49,6 @@ export default function AiCostCalculator() {
           calculatorTitle={`AI API Token Cost - ${active.name}`}
           shareQuery={{ req: dailyRequests, inTok: avgInputTokens, outTok: avgOutputTokens, model: selectedModelId }}
           csvRows={csvRows}
-          onSaveHistory={() => {}}
           embedPath="/ai-cost"
         />
       </div>

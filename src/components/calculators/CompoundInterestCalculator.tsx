@@ -74,7 +74,6 @@ export default function CompoundInterestCalculator() {
           calculatorTitle={`401k & Compound Interest (${years} Yrs @ ${annualReturnPct}%)`}
           shareQuery={{ init: initialAmount, mo: monthlyContribution, rate: annualReturnPct, yrs: years }}
           csvRows={csvRows}
-          onSaveHistory={() => {}}
           embedPath="/compound-interest"
         />
       </div>

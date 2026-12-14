@@ -132,7 +132,6 @@ export default function EcommerceCalculator() {
           calculatorTitle={`E-Commerce Profit Calculator - ${platA.name}`}
           shareQuery={{ platform: platformAId, price: effectivePrice, cogs }}
           csvRows={csvRows}
-          onSaveHistory={() => {}}
           embedPath="/ecommerce"
         />
       </div>
