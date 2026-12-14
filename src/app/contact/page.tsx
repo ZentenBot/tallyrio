@@ -24,28 +24,31 @@ export default function ContactPage() {
     setErrorMsg("");
 
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
+          access_key: "9acae0a6-0e05-42fb-bb2c-300520b6aecb",
+          subject: `[TallyRio Contact] Message from ${name.trim()}`,
+          from_name: "TallyRio Contact Form",
           name: name.trim(),
           email: email.trim(),
           message: message.trim(),
-          _honey: honeypot,
+          botcheck: honeypot,
         }),
       });
 
       const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) {
+      if (res.ok && data.success) {
         setStatus("sent");
         setName("");
         setEmail("");
         setMessage("");
       } else {
-        throw new Error(data.error || "Could not send message right now.");
+        throw new Error(data.message || "Could not send message right now.");
       }
     } catch (err) {
       setStatus("error");
