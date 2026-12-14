@@ -264,9 +264,9 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
         ],
       },
       {
-        heading: "3. Should Sole Traders Pay Themselves 11.5% Super?",
+        heading: "3. Should Sole Traders Pay Themselves 12% Super?",
         paragraphs: [
-          "While employees receive 11.5%+ Superannuation Guarantee from employers, sole traders must fund their own retirement. Contributing voluntarily and lodging a 'Notice of Intent to Claim a Tax Deduction' with your super fund lowers your marginal ATO income tax (30%–45%) down to the 15% super contributions tax.",
+          "While employees receive the 12% Superannuation Guarantee (effective from 1 July 2025) from employers, sole traders must fund their own retirement. Contributing voluntarily and lodging a 'Notice of Intent to Claim a Tax Deduction' with your super fund lowers your marginal ATO income tax (30%–45%) down to the 15% super contributions tax.",
         ],
       },
     ],
@@ -275,7 +275,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
     slug: "ai-api-token-pricing-roi-guide-2026",
     title: "AI API Pricing Guide (2026): Cutting LLM Costs by 70%+ with Hybrid Model Routing",
     description:
-      "Compare token pricing across Gemini 2.5 Flash, GPT-4o, Claude 3.7 Sonnet, and DeepSeek V3 — and learn how SaaS teams cut monthly AI bills dramatically.",
+      "Compare token pricing across Gemini 2.5 Flash, GPT-5, Claude Sonnet 4.5, and DeepSeek R1 — and learn how SaaS teams cut monthly AI bills dramatically.",
     category: "AI & SaaS Economics",
     regionTag: "🌎 Global Tech",
     readTime: "5 min read",
@@ -284,7 +284,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
     ctaHref: "/ai-cost",
     keyTakeaways: [
       "Output tokens typically cost 4x to 8x more than input tokens — keeping structured JSON responses concise cuts bills immediately.",
-      "Routing 80% of routine extraction/classification tasks to budget models (Gemini 2.5 Flash or GPT-4o mini) reduces API spend by 70%–90%.",
+      "Routing 80% of routine extraction/classification tasks to budget models (Gemini 2.5 Flash or GPT-5 mini) reduces API spend by 70%–90%.",
       "Always benchmark monthly API spend against human labor hours saved to calculate true Automation ROI.",
     ],
     sections: [
@@ -300,8 +300,8 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
           "High-margin AI SaaS companies rarely send every user prompt to a single flagship model. Instead, they use a lightweight router:",
         ],
         bullets: [
-          "Tier 1 (Budget — $0.15–$0.60/1M): Classification, JSON extraction, translation, tag generation, simple Q&A (Gemini 2.5 Flash, GPT-4o mini, DeepSeek V3).",
-          "Tier 2 (Flagship — $1.25–$15/1M): Complex multi-step reasoning, architecture design, legal/financial synthesis (Gemini 2.5 Pro, Claude 3.7 Sonnet, GPT-4o).",
+          "Tier 1 (Budget — $0.15–$0.60/1M): Classification, JSON extraction, translation, tag generation, simple Q&A (Gemini 2.5 Flash, GPT-5 mini, DeepSeek R1).",
+          "Tier 2 (Flagship — $1.25–$15/1M): Complex multi-step reasoning, architecture design, legal/financial synthesis (Gemini 2.5 Pro, Claude Sonnet 4.5, GPT-5).",
           "Prompt Caching: Cache static system prompts and long reference documents to slash repeated input token costs by up to 75%.",
         ],
       },
@@ -319,8 +319,8 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
     ctaLabel: "Open US Salary Calculator",
     ctaHref: "/us-salary",
     keyTakeaways: [
-      "Traditional 401(k) contributions reduce your Federal and State taxable income dollar-for-dollar up to $23,500/year.",
-      "W-2 employees pay 6.2% Social Security tax only up to the annual wage cap ($176,100), after which every extra paycheck jumps by 6.2%.",
+      "Traditional 401(k) contributions reduce your Federal and State taxable income dollar-for-dollar up to $24,500/year (2026 limit).",
+      "W-2 employees pay 6.2% Social Security tax only up to the 2026 annual wage cap ($184,500), after which every extra paycheck jumps by 6.2%.",
       "Pre-tax Section 125 health insurance and HSA deductions save you both Federal/State income tax AND 7.65% FICA tax.",
     ],
     sections: [
@@ -505,7 +505,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
             ["🇺🇸 United States", "1099-NEC + Schedule C", "15.3% SE Tax (SS + Medicare)", "Private / ACA"],
             ["🇬🇧 United Kingdom", "HMRC Self Assessment (SA100)", "Class 4 NI (6% / 2%)", "NHS Included"],
             ["🇨🇦 Canada", "T4A + T2125 (CRA / RQ)", "Double CPP / QPP (~11.9%)", "Provincial Included"],
-            ["🇦🇺 Australia", "ABN Individual Return (ATO)", "Optional 11.5% Super", "Medicare (2% Levy)"],
+            ["🇦🇺 Australia", "ABN Individual Return (ATO)", "Optional 12% Super", "Medicare (2% Levy)"],
           ],
         },
       },

@@ -7,7 +7,7 @@ import PageHeader from "@/components/PageHeader";
 export const metadata: Metadata = {
   title: "AI API Token Cost & Automation ROI Calculator (OpenAI, Gemini, Claude)",
   description:
-    "Compare monthly and annual LLM API costs across Gemini 2.5, GPT-4o, Claude 3.7 Sonnet, DeepSeek V3, and Llama 3.3 — plus calculate AI vs human labor ROI.",
+    "Compare monthly and annual LLM API costs across Gemini 2.5, GPT-5, Claude Sonnet 4.5, DeepSeek R1, and Llama 4 Maverick — plus calculate AI vs human labor ROI.",
 };
 
 export default function AiCostPage() {
@@ -21,8 +21,8 @@ export default function AiCostPage() {
         titleFr="Calculateur de Coût API IA & ROI d'Automatisation"
         titleEs="Calculadora de Costo de API IA y ROI de Automatización"
         descEn="Instantly compare monthly and yearly API bills across 8 leading LLMs and measure exact net ROI against manual contractor or team hours saved."
-        descFr="Comparez instantanément vos factures API mensuelles et annuelles sur 8 modèles LLM (Gemini, GPT-4o, Claude, DeepSeek) et mesurez le ROI réel."
-        descEs="Compara al instante costos mensuales y anuales de API entre 8 modelos LLM (Gemini, GPT-4o, Claude, DeepSeek) y calcula tu ROI real."
+        descFr="Comparez instantanément vos factures API mensuelles et annuelles sur 8 modèles LLM (Gemini 2.5, GPT-5, Claude 4.5, DeepSeek R1) et mesurez le ROI réel."
+        descEs="Compara al instante costos mensuales y anuales de API entre 8 modelos LLM (Gemini 2.5, GPT-5, Claude 4.5, DeepSeek R1) y calcula tu ROI real."
       />
 
       <AdSlot slotId="ai-top" format="horizontal" />

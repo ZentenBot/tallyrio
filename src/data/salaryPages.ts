@@ -187,7 +187,7 @@ export function getUsSalaryRealityNote(gross: number, stateName: string, netMont
   if (gross <= 115000) {
     return `Crossing the six-figure mark at $${gross.toLocaleString("en-US")} brings home ${fmtMonth}/month after taxes. In ${stateName}, this is the classic inflection point where state tax differences start costing—or saving—several thousand dollars a year.`;
   }
-  return `At $${gross.toLocaleString("en-US")} (${fmtMonth}/month net), your top dollars sit in the 24% federal bracket. Maximizing the $23,500 401(k) limit and an HSA is the cleanest way to cut your annual IRS bill in ${stateName} without changing your lifestyle.`;
+  return `At $${gross.toLocaleString("en-US")} (${fmtMonth}/month net), your top dollars sit in the 24% federal bracket. Maximizing the $24,500 401(k) limit and an HSA is the cleanest way to cut your annual IRS bill in ${stateName} without changing your lifestyle.`;
 }
 
 export function buildUsSalarySlug(amount: number, stateSlug: string): string {

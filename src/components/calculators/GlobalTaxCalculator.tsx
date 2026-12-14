@@ -290,7 +290,7 @@ export default function GlobalTaxCalculator({
             calculatorTitle={`${country.name} ${activeMode.badge} Tax`}
             shareQuery={{ gross, exp: expenses, region: regionId, mode }}
             csvRows={csvRows}
-            onSaveHistory={() => {}}
+            onSaveHistory={undefined}
             embedPath={`/global/${country.slug}`}
           />
         </div>

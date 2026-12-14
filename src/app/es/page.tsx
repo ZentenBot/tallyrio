@@ -55,7 +55,7 @@ const ES_SUITES = [
     badge: "8 Modelos IA",
     category: "Costos IA & SaaS",
     title: "Costo de API IA y ROI",
-    desc: "Compara precios mensuales de Gemini 2.5, GPT-4o, Claude 3.7 Sonnet y DeepSeek V3 para tu aplicación.",
+    desc: "Compara precios mensuales de Gemini 2.5, GPT-5, Claude Sonnet 4.5 y DeepSeek R1 para tu aplicación.",
     points: ["Tabla comparativa 8 LLM", "Proyección mensual y anual", "ROI Automatización vs Humano"],
   },
   {

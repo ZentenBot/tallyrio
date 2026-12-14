@@ -315,7 +315,7 @@ export default function UsSalaryCalculator({
             calculatorTitle={`US Salary Calculator - ${stateA.name}`}
             shareQuery={{ salary: Math.round(baseAnnualSalary), state: stateSlug }}
             csvRows={csvRows}
-            onSaveHistory={() => {}}
+            onSaveHistory={undefined}
             embedPath="/us-salary"
           />
         </div>

@@ -44,7 +44,7 @@ export const GUIDES_FR: Record<string, GuideFrMeta> = {
   "ai-api-token-pricing-roi-guide-2026": {
     titleFr: "Guide Tarifs API IA (2026) : Réduire vos Coûts LLM de 70% avec le Routage Hybride",
     descriptionFr:
-      "Comparez les prix par million de tokens (Gemini 2.5 Flash, GPT-4o, Claude 3.7 Sonnet, DeepSeek V3) et calculez le ROI d'automatisation.",
+      "Comparez les prix par million de tokens (Gemini 2.5 Flash, GPT-5, Claude Sonnet 4.5, DeepSeek R1) et calculez le ROI d'automatisation.",
     categoryFr: "Économie IA & SaaS",
     ctaLabelFr: "Ouvrir le Calculateur Coût API IA",
   },

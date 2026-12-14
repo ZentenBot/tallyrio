@@ -14,7 +14,7 @@ const DICT: Record<Lang, Record<string, string>> = {
     heroSub:
       "Instant side-by-side comparisons, live charts, reverse goal planning, and 1-click PDF/CSV exports across US, UK, Canada & Australia taxes, e-commerce margins, EV & solar ROI, AI API costs, and creator earnings.",
     searchPlaceholder:
-      "Search calculators (e.g., 1099 tax, UK, Canada, Australia, Amazon FBA, Solar, GPT-4o)...",
+      "Search calculators (e.g., 1099 tax, UK, Canada, Australia, Amazon FBA, Solar, GPT-5)...",
     allSuites: "All Suites",
     launchCalc: "Launch Calculator",
     globalHubsEyebrow: "Tier-1 Global Tax & Take-Home Hubs",
