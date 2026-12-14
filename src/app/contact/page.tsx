@@ -24,7 +24,7 @@ export default function ContactPage() {
     setErrorMsg("");
 
     try {
-      const res = await fetch("https://formsubmit.co/ajax/support@tallyrio.com", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -34,27 +34,25 @@ export default function ContactPage() {
           name: name.trim(),
           email: email.trim(),
           message: message.trim(),
-          _subject: `[TallyRio Contact] Message from ${name.trim()}`,
-          _replyto: email.trim(),
-          _template: "table",
-          _captcha: "false",
           _honey: honeypot,
         }),
       });
 
       const data = await res.json().catch(() => ({}));
-      if (res.ok && (data.success === "true" || data.success === true)) {
+      if (res.ok && data.ok) {
         setStatus("sent");
         setName("");
         setEmail("");
         setMessage("");
       } else {
-        throw new Error(data.message || "Could not send message right now.");
+        throw new Error(data.error || "Could not send message right now.");
       }
-    } catch {
+    } catch (err) {
       setStatus("error");
       setErrorMsg(
-        "Could not deliver automatically right now. Please email us directly at support@tallyrio.com."
+        err instanceof Error
+          ? err.message
+          : "Could not deliver automatically right now. Please email us directly at support@tallyrio.com."
       );
     }
   };
