@@ -43,7 +43,7 @@ function computeUsTax(
 ) {
   const effectiveExpenses = incomeType === "w2" ? 0 : expenses;
   const netProfit = Math.max(0, gross - effectiveExpenses);
-  const ssCap = 176100;
+  const ssCap = 184500;
 
   let ssTax = 0;
   let medicareTax = 0;
@@ -71,7 +71,7 @@ function computeUsTax(
   }
 
   const seTax = ssTax + medicareTax;
-  const standardDeduction = filing === "married" ? 30000 : 15000;
+  const standardDeduction = filing === "married" ? 32200 : 16100;
   const federalTaxable = Math.max(0, netProfit - halfSeDeduction - standardDeduction - qbiDeduction);
 
   const brackets =

@@ -11,6 +11,7 @@ interface DonutChartProps {
   centerLabel: string;
   centerValue: string;
   currency?: string;
+  decimals?: number;
 }
 
 export default function DonutChart({
@@ -18,6 +19,7 @@ export default function DonutChart({
   centerLabel,
   centerValue,
   currency = "$",
+  decimals = 0,
 }: DonutChartProps) {
   const safeSegments = segments.filter((s) => s.value > 0);
   const total = safeSegments.reduce((acc, s) => acc + s.value, 0) || 1;
@@ -60,7 +62,12 @@ export default function DonutChart({
 
       <div className="w-full space-y-2.5">
         {safeSegments.map((seg) => {
-          const pct = Math.round((seg.value / total) * 100);
+          const pctVal = (seg.value / total) * 100;
+          const pctLabel = decimals > 0 ? pctVal.toFixed(1) : String(Math.round(pctVal));
+          const formattedValue =
+            decimals > 0
+              ? seg.value.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+              : Math.round(seg.value).toLocaleString("en-US");
           return (
             <div key={seg.label} className="space-y-1">
               <div className="flex items-center justify-between text-xs">
@@ -70,13 +77,13 @@ export default function DonutChart({
                 </span>
                 <span className="font-bold text-[#2c3e50]">
                   {currency}
-                  {Math.round(seg.value).toLocaleString("en-US")} ({pct}%)
+                  {formattedValue} ({pctLabel}%)
                 </span>
               </div>
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#eff3f7]">
                 <div
                   className="h-full rounded-full transition-all duration-300"
-                  style={{ width: `${pct}%`, backgroundColor: seg.color }}
+                  style={{ width: `${Math.min(100, pctVal)}%`, backgroundColor: seg.color }}
                 />
               </div>
             </div>

@@ -50,9 +50,12 @@ export default function EcommerceCalculator() {
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
-    if (p.get("platform")) setPlatformAId(p.get("platform") || "amazon-fba");
-    if (p.get("price")) setPrice(Number(p.get("price")) || 39.99);
-    if (p.get("cogs")) setCogs(Number(p.get("cogs")) || 9.5);
+    const plat = p.get("platform");
+    if (plat && ECOMMERCE_PLATFORMS.some((x) => x.id === plat)) setPlatformAId(plat);
+    const pr = Number(p.get("price"));
+    if (p.get("price") !== null && Number.isFinite(pr) && pr >= 0 && pr <= 100000) setPrice(pr);
+    const cg = Number(p.get("cogs"));
+    if (p.get("cogs") !== null && Number.isFinite(cg) && cg >= 0 && cg <= 100000) setCogs(cg);
   }, []);
 
   const platA = useMemo(() => ECOMMERCE_PLATFORMS.find((p) => p.id === platformAId) || ECOMMERCE_PLATFORMS[0], [platformAId]);
@@ -236,6 +239,7 @@ export default function EcommerceCalculator() {
             <DonutChart
               centerLabel="Price"
               centerValue={`$${effectivePrice.toFixed(2)}`}
+              decimals={2}
               segments={[
                 { label: "Net Profit", value: Math.max(0, resA.netProfitPerUnit), color: "#0f766e" },
                 { label: "Product Cost (COGS)", value: cogs, color: "#334155" },

@@ -192,7 +192,7 @@ export default function GreenRoiCalculator() {
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                   <p className="text-xs font-medium text-slate-500">25-Yr Net Profit</p>
                   <p className="mt-1 text-2xl font-extrabold text-emerald-700">${Math.round(solar.savings25Yr).toLocaleString()}</p>
-                  <p className="mt-1 text-xs text-slate-500">{Math.round(solar.annualKwhProduced).toLocaleString()} kWh/yr</p>
+                  <p className="mt-1 text-[11px] text-slate-500">Incl. 15% lifetime utility inflation</p>
                 </div>
               </div>
 

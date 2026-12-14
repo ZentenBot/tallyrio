@@ -49,11 +49,11 @@ export default function HourlyToSalaryPage() {
         faqs={[
           {
             q: "How much is $30 an hour annually after tax?",
-            a: "At 40 hours/week (52 weeks), $30/hour equals $62,400 gross per year. In a 0% state tax state like Texas or Florida, you keep roughly $51,200/year (~$4,265/month) after Federal and FICA taxes.",
+            a: "At 40 hours/week (52 weeks), $30/hour equals $62,400 gross per year. In a 0% state tax state like Texas or Florida under 2026 IRS rates ($16,100 standard deduction), a single filer keeps roughly $52,309/year ($4,359/month or $2,012 bi-weekly).",
           },
           {
             q: "How much is $25 an hour per month after tax?",
-            a: "$25/hour is $52,000 gross per year (~$4,333/month gross). After Federal and FICA taxes in a no-tax state, take-home pay is roughly $3,630/month (~$1,675 bi-weekly).",
+            a: "$25/hour is $52,000 gross per year ($4,333/month gross). After 2026 Federal and FICA taxes in a no-tax state like Texas, take-home pay is roughly $43,953/year ($3,663/month or $1,690 bi-weekly).",
           },
         ]}
       />

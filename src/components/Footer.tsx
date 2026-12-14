@@ -21,7 +21,15 @@ export default function Footer() {
             <p className="mt-3 text-xs leading-relaxed text-slate-400">
               {lang === "fr"
                 ? "Calculateurs financiers, fiscaux, e-commerce, énergie verte et IA 100% privés pour les USA, le Royaume-Uni, le Canada (Québec) et l'Australie."
+                : lang === "es"
+                ? "Calculadoras financieras, fiscales, e-commerce e IA 100% privadas para USA, Reino Unido, Canadá y Australia."
                 : "Fast, privacy-first financial, tax, e-commerce, green energy, AI cost, and creator calculators built for US, UK, Canada & Australia decision makers. All calculations run 100% locally in your browser."}
+            </p>
+            <p className="mt-2.5 text-xs text-slate-300">
+              Contact:{" "}
+              <a href="mailto:support@tallyrio.com" className="font-semibold text-[#7dd3e8] hover:text-[#f2690d]">
+                support@tallyrio.com
+              </a>
             </p>
           </div>
 
@@ -69,6 +77,7 @@ export default function Footer() {
               <li><Link href="/about" className="text-slate-400 hover:text-[#f2690d] transition">{t("about")}</Link></li>
               <li><Link href="/privacy-policy" className="text-slate-400 hover:text-[#f2690d] transition">{t("privacy")}</Link></li>
               <li><Link href="/terms" className="text-slate-400 hover:text-[#f2690d] transition">{t("terms")}</Link></li>
+              <li><Link href="/security" className="text-slate-400 hover:text-[#f2690d] transition">Security &amp; Disclosure</Link></li>
               <li><Link href="/contact" className="text-slate-400 hover:text-[#f2690d] transition">{t("contact")}</Link></li>
             </ul>
           </div>

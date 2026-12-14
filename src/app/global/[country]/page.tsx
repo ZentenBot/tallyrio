@@ -164,10 +164,20 @@ export default async function GlobalCountryPage({
             q: `Is this ${cfg.name} tax calculator free and private?`,
             a: `Yes. TallyRio runs 100% client-side in your browser — your ${cfg.currencyCode} income and expense figures are never uploaded to any server.`,
           },
-          {
-            q: `Can I switch TallyRio to French (Français)?`,
-            a: "Yes! Use the EN / FR toggle in the top navigation bar at any time — ideal for French-speaking users in Canada (Québec), France, Belgium, and Switzerland.",
-          },
+          cfg.slug === "canada"
+            ? {
+                q: "Can I switch TallyRio to French (Français) for Québec?",
+                a: "Yes! Use the EN / FR / ES switcher in the top navigation bar or visit /fr/impot-canada for dedicated French Québec & Canada tax estimates.",
+              }
+            : cfg.slug === "uk"
+            ? {
+                q: "Does this UK calculator support both PAYE and Self-Employed NI?",
+                a: "Yes. Switch between Salaried (PAYE — Class 1 NI at 8% / 2%), Sole Trader (Self Assessment — Class 4 NI at 6% / 2%), and Ltd Director modes right at the top of the calculator.",
+              }
+            : {
+                q: "What is the 2026–27 Australia Superannuation Guarantee rate?",
+                a: "The statutory Australian Superannuation Guarantee increased to 12% from 1 July 2025 (applying to 2025–26 and 2026–27). Employers pay 12% on top of standard PAYG base salaries.",
+              },
         ]}
       />
     </div>

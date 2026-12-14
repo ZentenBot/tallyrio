@@ -156,9 +156,15 @@ export default function AiCostCalculator() {
                           {m.tier}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-slate-600">${m.inputPer1M} / ${m.outputPer1M}</td>
-                      <td className="px-4 py-3 text-right font-bold text-slate-900">${m.monthlyTotal.toFixed(2)}</td>
-                      <td className="px-5 py-3 text-right text-slate-600">${m.yearlyTotal.toFixed(0)}</td>
+                      <td className="px-4 py-3 text-slate-600">
+                        ${m.inputPer1M.toFixed(2)} / ${m.outputPer1M.toFixed(2)}
+                      </td>
+                      <td className="px-4 py-3 text-right font-bold text-slate-900">
+                        ${m.monthlyTotal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      </td>
+                      <td className="px-5 py-3 text-right text-slate-600">
+                        ${Math.round(m.yearlyTotal).toLocaleString("en-US")}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

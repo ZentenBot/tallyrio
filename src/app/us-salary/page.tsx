@@ -74,9 +74,9 @@ export default function UsSalaryPage() {
         urlPath="/us-salary"
         category="tax"
         methodology={[
-          "Pre-tax 401(k) contributions (up to the $23,500 annual limit) and Section 125 health insurance premiums reduce your Federal and State taxable income.",
-          "W-2 employees pay 6.2% Social Security tax (up to the $176,100 wage cap) and 1.45% Medicare tax (plus 0.9% Additional Medicare above $200k Single / $250k Married).",
-          "Progressive 2026 Federal tax brackets apply after the Standard Deduction ($15,000 Single, $22,500 Head of Household, $30,000 Married Filing Jointly).",
+          "Pre-tax 401(k) contributions (up to the 2026 $24,500 annual elective limit) and Section 125 health insurance premiums reduce your Federal and State taxable income.",
+          "W-2 employees pay 6.2% Social Security tax (up to the 2026 $184,500 wage cap) and 1.45% Medicare tax (plus 0.9% Additional Medicare above $200k Single / $250k Married).",
+          "Progressive 2026 Federal tax brackets apply after the 2026 Standard Deduction ($16,100 Single, $24,150 Head of Household, $32,200 Married Filing Jointly).",
           "Compare your net paycheck across all 50 US states instantly — including 0% state income tax states like Texas, Florida, Washington, and Nevada.",
         ]}
         workedExample={{

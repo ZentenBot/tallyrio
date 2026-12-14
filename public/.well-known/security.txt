@@ -1,0 +1,5 @@
+Contact: mailto:support@tallyrio.com
+Policy: https://www.tallyrio.com/security
+Canonical: https://www.tallyrio.com/.well-known/security.txt
+Preferred-Languages: en
+Expires: 2027-12-31T23:59:59.000Z

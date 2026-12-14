@@ -1,0 +1,30 @@
+# TallyRio (https://www.tallyrio.com)
+
+> Free, 100% client-side financial, tax, salary, e-commerce profit, solar/EV ROI, and 2026 AI API cost calculators for US, UK, Canada, and Australia.
+
+All calculations run strictly in the user's browser with zero server uploads, zero login walls, and 1-click CSV/PDF export.
+
+## Flagship Calculators
+- [US Salary After Tax Calculator (2026, 50 States)](https://www.tallyrio.com/us-salary): W-2 take-home pay with 2026 IRS brackets ($16,100 single / $32,200 married standard deduction), $184,500 Social Security cap, $24,500 401(k) limit, FICA, and all 50 US states.
+- [Hourly to Salary After-Tax Calculator](https://www.tallyrio.com/hourly-to-salary): Convert hourly pay + 1.5x overtime into annual, monthly, and bi-weekly net pay across all 50 US states.
+- [US 1099, Freelance & LLC S-Corp Tax Calculator](https://www.tallyrio.com/tax): 15.3% Self-Employment Tax, 20% QBI deduction, quarterly IRS Form 1040-ES estimates, and 50-state breakdown.
+- [401(k) & Compound Interest Calculator](https://www.tallyrio.com/compound-interest): Employer match, inflation-adjusted real value, and 4% retirement rule projections.
+- [UK Tax Calculator (2026/27 HMRC)](https://www.tallyrio.com/global/uk): PAYE (Class 1 NI), Sole Trader (Class 4 NI), Ltd Co dividends, and London salary pages (£35k–£125k).
+- [Canada Tax Calculator (2026 CRA / Québec)](https://www.tallyrio.com/global/canada): T4, T4A, T2125, CPP/QPP, EI, plus British Columbia (Vancouver) and Ontario (Toronto) salary pages.
+- [Australia Tax Calculator (2026–27 ATO Stage 3)](https://www.tallyrio.com/global/australia): PAYG, ABN Sole Trader, 2% Medicare Levy, 12% Superannuation Guarantee, and Sydney salary pages.
+- [E-Commerce Profit & Break-Even ROAS Calculator](https://www.tallyrio.com/ecommerce): Side-by-side fees across Amazon FBA, Shopify, Etsy, TikTok Shop, eBay, Stripe, and PayPal.
+- [2026 AI API Token Cost & Automation ROI Calculator](https://www.tallyrio.com/ai-cost): Monthly and annual API cost comparison for Gemini 2.5 Flash/Pro, GPT-5, GPT-5 mini, Claude Sonnet 4.5, Claude Haiku 4.5, DeepSeek R1/V3, and Llama 4 Maverick.
+- [US Solar Panel 30% ITC & EV vs Gas ROI Calculator](https://www.tallyrio.com/green)
+- [Creator Earnings & Sponsorship Rate Calculator](https://www.tallyrio.com/creator)
+
+## Comparisons & Multilingual Hubs
+- [2026 Comparisons](https://www.tallyrio.com/compare): California vs Texas, New York vs Florida, W-2 vs 1099, Amazon FBA vs Shopify.
+- [Français (FR)](https://www.tallyrio.com/fr)
+- [Español (ES)](https://www.tallyrio.com/es)
+- [Guides & Blog](https://www.tallyrio.com/blog)
+
+## Contact & Policies
+- Email: support@tallyrio.com
+- Security Disclosure: https://www.tallyrio.com/security
+- Privacy Policy: https://www.tallyrio.com/privacy-policy
+- Terms: https://www.tallyrio.com/terms

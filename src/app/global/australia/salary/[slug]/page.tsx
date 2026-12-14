@@ -65,7 +65,7 @@ export default async function SydneySalaryPage({
     },
     {
       q: `Is Superannuation included in ${fmtGross} or paid on top?`,
-      a: `Standard Australian PAYG offers quote base salary "+ Super", meaning your employer pays 11.5% (${fmtAud(calc.employerSuper)}/year) on top for a ${fmtAud(calc.totalPackage)} total package. If your contract says "package inclusive of Super", divide by 1.115 to get your taxable base.`,
+      a: `Standard Australian PAYG offers quote base salary "+ Super", meaning your employer pays 12% (${fmtAud(calc.employerSuper)}/year, effective from 1 July 2025) on top for a ${fmtAud(calc.totalPackage)} total package. If your contract says "package inclusive of Super", divide by 1.12 to get your taxable base.`,
     },
     {
       q: `What if I have a HECS-HELP student loan on ${fmtGross}?`,
@@ -110,7 +110,7 @@ export default async function SydneySalaryPage({
           <strong className="text-[#1b809e]">{fmtAud(calc.netAnnual)}/year</strong> — which works out to{" "}
           <strong className="text-[#1b809e]">{fmtAud(calc.netFortnightly)} fortnightly</strong> or{" "}
           <strong>{fmtAud(calc.netMonthly)}/month</strong> after ATO Stage 3 income tax and the 2% Medicare Levy. Your
-          employer also contributes <strong>{fmtAud(calc.employerSuper)}/year</strong> (11.5%) into your Super fund.
+          employer also contributes <strong>{fmtAud(calc.employerSuper)}/year</strong> (12%) into your Super fund.
         </p>
 
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -127,7 +127,7 @@ export default async function SydneySalaryPage({
           <div className="rounded-lg border border-[#dee2e6] bg-[#f3f7fb] p-3.5">
             <p className="text-[11px] font-bold uppercase text-[#5a6272]">Employer Super</p>
             <p className="mt-1 text-xl font-bold text-[#2c3e50]">{fmtAud(calc.employerSuper)}</p>
-            <p className="text-[11px] text-[#5a6272]">11.5% paid on top</p>
+            <p className="text-[11px] text-[#5a6272]">12% paid on top</p>
           </div>
           <div className="rounded-lg border border-[#dee2e6] bg-[#f3f7fb] p-3.5">
             <p className="text-[11px] font-bold uppercase text-[#5a6272]">Total ATO Tax</p>
@@ -178,7 +178,7 @@ export default async function SydneySalaryPage({
                   <td className="py-3 pr-2 text-right">{fmtAud(calc.netFortnightly)}</td>
                 </tr>
                 <tr className="text-[#2c3e50]">
-                  <td className="py-2.5">+ Employer Superannuation (11.5%)</td>
+                  <td className="py-2.5">+ Employer Superannuation (12%)</td>
                   <td className="py-2.5 text-right font-semibold">{fmtAud(calc.employerSuper)}</td>
                   <td className="py-2.5 text-right text-[#5a6272]">{fmtAud(calc.employerSuper / 12)}</td>
                   <td className="py-2.5 text-right text-[#5a6272]">{fmtAud(calc.employerSuper / 26)}</td>

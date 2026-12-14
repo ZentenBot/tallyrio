@@ -42,14 +42,14 @@ export default function CompoundInterestPage() {
         workedExample={{
           heading: "Why Starting 5 Years Earlier Beats Contributing More Later",
           points: [
-            "Investing $750/month + $250/month employer match at 8% for 20 years grows to roughly $638,000—with over half coming from pure compound interest.",
+            "Starting with $10,000 and investing $750/month + $250/month employer match at 8% for 20 years grows to roughly $638,000—with over 60% of the final balance coming from pure compound interest.",
             "Extending the exact same plan to 25 years pushes the balance past $1,000,000 without increasing your monthly deposit.",
           ],
         }}
         faqs={[
           {
             q: "What is the 2026 401(k) contribution limit?",
-            a: "For 2026, employees can contribute up to $23,500+ in elective deferrals (plus catch-up contributions for age 50+), and employer matching contributions sit on top of your personal limit.",
+            a: "For 2026, employees can contribute up to $24,500 in elective deferrals (plus catch-up contributions for age 50+), and employer matching contributions sit on top of your personal limit.",
           },
           {
             q: "What is the 4% rule for retirement withdrawals?",

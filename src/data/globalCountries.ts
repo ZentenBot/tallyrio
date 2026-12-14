@@ -40,9 +40,10 @@ export const GLOBAL_COUNTRIES: GlobalCountryConfig[] = [
       { id: "scotland", name: "Scotland (+Scottish Bands Est.)", extraRatePct: 2.0 },
     ],
     notes: [
-      "Includes the £12,570 Personal Allowance (tapered above £100,000).",
+      "Includes the £12,570 Personal Allowance (tapered by £1 for every £2 above £100,000).",
       "Applies 20% Basic Rate (£12,571–£50,270), 40% Higher Rate (£50,271–£125,140), and 45% Additional Rate.",
-      "Class 4 National Insurance: 6% on profits between £12,570 and £50,270, and 2% above £50,270.",
+      "PAYE Employees pay Class 1 National Insurance: 8% between £12,570 and £50,270, and 2% above £50,270.",
+      "Self-Employed Sole Traders pay Class 4 National Insurance: 6% on profits between £12,570 and £50,270, and 2% above £50,270.",
     ],
   },
   {
@@ -86,17 +87,17 @@ export const GLOBAL_COUNTRIES: GlobalCountryConfig[] = [
     headline: "Australia Sole Trader Tax, Medicare & Super Calculator (AUD A$)",
     headlineFr: "Calculateur d'Impôts Indépendant Australie & Superannuation (AUD A$)",
     shortDesc:
-      "Calculate Australian resident income tax (Stage 3 brackets), A$18,200 tax-free threshold, 2% Medicare Levy, and optional 11.5% Superannuation.",
+      "Calculate Australian resident income tax (Stage 3 brackets), A$18,200 tax-free threshold, 2% Medicare Levy, and 12% Superannuation Guarantee.",
     shortDescFr:
-      "Calculez l'impôt sur le revenu australien (tranches Stage 3), le seuil exonéré de 18 200 A$, la taxe Medicare de 2% et la Superannuation.",
+      "Calculez l'impôt sur le revenu australien (tranches Stage 3), le seuil exonéré de 18 200 A$, la taxe Medicare de 2% et la Superannuation (12%).",
     regions: [
-      { id: "with-super", name: "Include Voluntary 11.5% Super Reserve", extraRatePct: 11.5 },
+      { id: "with-super", name: "Include Voluntary 12% Super Reserve", extraRatePct: 12 },
       { id: "no-super", name: "Exclude Voluntary Super (Tax Only)", extraRatePct: 0 },
     ],
     notes: [
       "Uses ATO Stage 3 resident brackets: 0% up to A$18,200, 16% (A$18,201–A$45,000), 30% (A$45,001–A$135,000), 37% (A$135,001–A$190,000), 45% over A$190,000.",
       "Includes standard 2% Medicare Levy on taxable income.",
-      "Optional 11.5% Superannuation reserve helps sole traders plan retirement contributions (concessional contributions are generally tax-deductible).",
+      "Superannuation Guarantee is 12% from 1 July 2025 (applies to 2025–26 and 2026–27). Optional 12% reserve helps sole traders plan concessional contributions.",
     ],
   },
 ];

@@ -181,10 +181,10 @@ export default function CompoundInterestCalculator() {
               </div>
               <DonutChart
                 centerValue={`${Math.round((finalRow.interestEarned / Math.max(1, finalRow.balance)) * 100)}%`}
-                centerLabel="Growth"
+                centerLabel="Interest Share"
                 segments={[
                   { label: "Compound Growth", value: finalRow.interestEarned, color: "#1b809e" },
-                  { label: "Your Deposits", value: finalRow.contributions, color: "#2c3e50" },
+                  { label: "Your Deposits (incl. start)", value: finalRow.contributions, color: "#2c3e50" },
                   { label: "Employer Match", value: finalRow.employerMatch, color: "#f2690d" },
                 ]}
               />
@@ -192,7 +192,7 @@ export default function CompoundInterestCalculator() {
 
             <div className="mt-5 grid grid-cols-3 gap-3">
               <div className="rounded-lg border border-[#dee2e6] bg-[#f3f7fb] p-3">
-                <p className="text-[11px] font-bold uppercase text-[#5a6272]">Your Deposits</p>
+                <p className="text-[11px] font-bold uppercase text-[#5a6272]">Your Deposits (incl. start)</p>
                 <p className="mt-0.5 text-lg font-bold text-[#2c3e50]">{fmt(finalRow.contributions)}</p>
               </div>
               <div className="rounded-lg border border-[#dee2e6] bg-[#f3f7fb] p-3">

@@ -67,7 +67,7 @@ export default async function UsSalaryProgrammaticPage({
   const faqs = [
     {
       q: `How much is ${fmtGross} a year after tax in ${state.name} in 2026?`,
-      a: `For a single W-2 filer in ${state.name} taking the $15,000 standard deduction, ${fmtGross} gross leaves approximately ${fmtUsd(calc.netAnnual)} per year after taxes. That works out to ${fmtUsd(calc.netMonthly)} per month, ${fmtUsd(calc.netBiweekly)} every two weeks, or $${calc.netHourly.toFixed(2)} per hour.`,
+      a: `For a single W-2 filer in ${state.name} taking the 2026 $16,100 standard deduction, ${fmtGross} gross leaves approximately ${fmtUsd(calc.netAnnual)} per year after taxes. That works out to ${fmtUsd(calc.netMonthly)} per month, ${fmtUsd(calc.netBiweekly)} every two weeks, or $${calc.netHourly.toFixed(2)} per hour.`,
     },
     {
       q: `What is the effective tax rate on ${fmtGross} in ${state.name}?`,
@@ -162,7 +162,7 @@ export default async function UsSalaryProgrammaticPage({
             Where Your {fmtGross} Paycheck Goes in {state.name}
           </h2>
           <p className="mt-1 text-xs text-[#5a6272]">
-            Single filer, 2026 IRS brackets ($15,000 standard deduction), no pre-tax 401(k) or health premiums yet.
+            Single filer, 2026 IRS brackets ($16,100 standard deduction), no pre-tax 401(k) or health premiums yet.
           </p>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">

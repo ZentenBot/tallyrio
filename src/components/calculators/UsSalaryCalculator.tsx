@@ -19,17 +19,17 @@ function computeW2SalaryTax(
   state: USStateData
 ) {
   const totalGross = Math.max(0, annualGross + bonusAnnual);
-  const k401Contribution = Math.min(23500, totalGross * (k401Pct / 100));
+  const k401Contribution = Math.min(24500, totalGross * (k401Pct / 100));
   const annualHealth = Math.max(0, healthMonthly * 12);
   const preTaxDeductions = k401Contribution + annualHealth;
 
   // FICA applies to gross minus Section 125 health (401k is still FICA-taxable)
   const ficaWages = Math.max(0, totalGross - annualHealth);
-  const ssTax = Math.min(ficaWages, 176100) * 0.062;
+  const ssTax = Math.min(ficaWages, 184500) * 0.062;
   const medicareTax =
     ficaWages * 0.0145 + Math.max(0, ficaWages - (filing === "married" ? 250000 : 200000)) * 0.009;
 
-  const standardDeduction = filing === "married" ? 30000 : filing === "hoh" ? 22500 : 15000;
+  const standardDeduction = filing === "married" ? 32200 : filing === "hoh" ? 24150 : 16100;
   const federalTaxable = Math.max(0, totalGross - preTaxDeductions - standardDeduction);
 
   const brackets =
@@ -119,11 +119,18 @@ export default function UsSalaryCalculator({
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
-    if (p.get("salary")) {
-      setInputPeriod("year");
-      setInputAmount(Number(p.get("salary")) || 85000);
+    const rawSalary = p.get("salary");
+    if (rawSalary !== null) {
+      const parsed = Number(rawSalary);
+      if (Number.isFinite(parsed) && parsed >= 0 && parsed <= 10_000_000) {
+        setInputPeriod("year");
+        setInputAmount(parsed);
+      }
     }
-    if (p.get("state")) setStateSlug(p.get("state") || "california");
+    const rawState = p.get("state");
+    if (rawState && US_STATES.some((s) => s.slug === rawState)) {
+      setStateSlug(rawState);
+    }
   }, []);
 
   const periodDivisors = useMemo(

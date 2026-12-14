@@ -40,10 +40,16 @@ export default function CalculatorToolbar({
     setTimeout(() => setCopiedShare(false), 2000);
   };
 
+  const sanitizeCsvCell = (raw: string) => {
+    const str = String(raw ?? "");
+    const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+    return `"${safe.replace(/"/g, '""')}"`;
+  };
+
   const handleCsv = () => {
     const header = "Metric,Value\n";
     const body = csvRows
-      .map((r) => `"${r.metric.replace(/"/g, '""')}","${r.value.replace(/"/g, '""')}"`)
+      .map((r) => `${sanitizeCsvCell(r.metric)},${sanitizeCsvCell(r.value)}`)
       .join("\n");
     const blob = new Blob([header + body], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);

@@ -44,12 +44,12 @@ export function calculateUsSalaryStatic(
   filing: "single" | "married" = "single",
   k401Pct = 0
 ): UsSalaryBreakdown {
-  const k401 = Math.min(23500, gross * (k401Pct / 100));
-  const ssTax = Math.min(gross, 176100) * 0.062;
+  const k401 = Math.min(24500, gross * (k401Pct / 100));
+  const ssTax = Math.min(gross, 184500) * 0.062;
   const medicareTax =
     gross * 0.0145 + Math.max(0, gross - (filing === "married" ? 250000 : 200000)) * 0.009;
 
-  const standardDeduction = filing === "married" ? 30000 : 15000;
+  const standardDeduction = filing === "married" ? 32200 : 16100;
   const federalTaxable = Math.max(0, gross - k401 - standardDeduction);
 
   const brackets =
@@ -267,7 +267,7 @@ export function calculateSydneySalary(gross: number): SydneySalaryBreakdown {
   const medicareLevy = gross > 26000 ? gross * 0.02 : 0;
   const totalTax = incomeTax + medicareLevy;
   const netAnnual = Math.max(0, gross - totalTax);
-  const employerSuper = gross * 0.115; // 11.5% SG paid on top
+  const employerSuper = gross * 0.12; // 12% SG (effective 1 July 2025 for 2025-26 & 2026-27)
   const marginalRate = gross > 190000 ? 45 : gross > 135000 ? 37 : gross > 45000 ? 30 : 16;
 
   return {

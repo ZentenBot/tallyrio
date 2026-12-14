@@ -31,7 +31,7 @@ const COUNTRY_MODES: Record<
     { id: "business", label: "Ltd Director", labelFr: "Société (Ltd)", badge: "Ltd Co (Div Est.)", desc: "£12,570 salary + dividends estimate after 19% Corp Tax" },
   ],
   australia: [
-    { id: "salaried", label: "Salaried (PAYG)", labelFr: "Salarié (PAYG)", badge: "PAYG Employee", desc: "Employer pays 11.5% Super on top; ATO Stage 3 + Medicare" },
+    { id: "salaried", label: "Salaried (PAYG)", labelFr: "Salarié (PAYG)", badge: "PAYG Employee", desc: "Employer pays 12% Super on top (from July 2025); ATO Stage 3 + Medicare" },
     { id: "contractor", label: "Sole Trader (ABN)", labelFr: "Indépendant (ABN)", badge: "ABN Sole Trader", desc: "Deductible ABN expenses + ATO Stage 3 + optional Super" },
     { id: "business", label: "Business (Pty Ltd)", labelFr: "Entreprise (Pty)", badge: "Small Business", desc: "Business expenses + 25% base-rate company tax comparison" },
   ],

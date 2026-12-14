@@ -168,16 +168,20 @@ export default function CreatorCalculator() {
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h3 className="mb-4 text-sm font-bold text-slate-900">Monthly Income Split ({platform.name})</h3>
+            <h3 className="mb-4 text-sm font-bold text-slate-900">Gross Revenue Sources ({platform.name})</h3>
             <DonutChart
               centerLabel="Gross / Mo"
               centerValue={`$${Math.round(grossMonthly).toLocaleString()}`}
+              decimals={0}
               segments={[
                 { label: "Ad / Platform Payout", value: adRevenue, color: "#0f766e" },
                 { label: "Brand Sponsorships", value: sponsorRevenue, color: "#2563eb" },
-                { label: "Tax Reserve", value: taxSetAside, color: "#e11d48" },
               ]}
             />
+            <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-600">
+              After setting aside <strong>{taxRatePct}%</strong> (${Math.round(taxSetAside).toLocaleString()}/mo) for taxes, your net take-home is{" "}
+              <strong className="text-teal-700">${Math.round(netMonthly).toLocaleString()}/mo</strong> ({100 - taxRatePct}% of gross).
+            </p>
           </div>
         </div>
       </div>

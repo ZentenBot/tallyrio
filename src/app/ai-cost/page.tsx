@@ -43,8 +43,8 @@ export default function AiCostPage() {
           heading: "Example: 5,000 Daily Support Queries (1,200 In / 400 Out Tokens)",
           points: [
             "Total monthly volume is 180M input tokens + 60M output tokens.",
-            "On budget-tier models (Gemini 2.5 Flash or GPT-4o mini), the entire monthly bill is ~$63/month.",
-            "On flagship reasoning models (Claude 3.7 Sonnet or GPT-4o), the same workload costs $1,050–$1,440/month — making hybrid routing a massive cost saver.",
+            "On budget-tier models (Gemini 2.5 Flash at $63/mo or GPT-5 mini at $165/mo), monthly API spend stays low.",
+            "On flagship reasoning models (Gemini 2.5 Pro or GPT-5 at $825/mo, Claude Sonnet 4.5 at $1,440/mo), the same workload costs 13x–22x more — making hybrid routing a massive cost saver.",
           ],
         }}
         faqs={[
@@ -54,7 +54,7 @@ export default function AiCostPage() {
           },
           {
             q: "How can SaaS teams cut their AI API bill by 70%+?",
-            a: "Route simple classification, extraction, and summarization requests to fast budget models (like Gemini 2.5 Flash or GPT-4o mini) and reserve flagship models only for complex multi-step reasoning.",
+            a: "Route simple classification, extraction, and summarization requests to fast budget models (like Gemini 2.5 Flash or GPT-5 mini) and reserve flagship models (Gemini 2.5 Pro, GPT-5, Claude Sonnet 4.5) only for complex multi-step reasoning.",
           },
         ]}
       />
