@@ -25,6 +25,11 @@ const nextConfig: NextConfig = {
       { source: "/tools", destination: "/what-we-offer", permanent: true },
       { source: "/calculators", destination: "/what-we-offer", permanent: true },
       { source: "/offerings", destination: "/what-we-offer", permanent: true },
+      { source: "/ubereats-calculator", destination: "/restaurant-delivery", permanent: true },
+      { source: "/doordash-calculator", destination: "/restaurant-delivery", permanent: true },
+      { source: "/deliverect-calculator", destination: "/restaurant-delivery", permanent: true },
+      { source: "/dropshipping-calculator", destination: "/dropshipping", permanent: true },
+      { source: "/etsy-calculator", destination: "/dropshipping", permanent: true },
     ];
   },
   async headers() {

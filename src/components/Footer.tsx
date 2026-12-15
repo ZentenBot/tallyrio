@@ -45,6 +45,8 @@ export default function Footer() {
               ))}
               <li><Link href="/hourly-to-salary" className="text-slate-300 hover:text-[#f2690d] transition">Hourly to Salary</Link></li>
               <li><Link href="/compound-interest" className="text-slate-300 hover:text-[#f2690d] transition">401(k) &amp; Compound Interest</Link></li>
+              <li><Link href="/dropshipping" className="text-slate-300 hover:text-[#f2690d] transition">Dropshipping &amp; POD Profit</Link></li>
+              <li><Link href="/restaurant-delivery" className="text-slate-300 hover:text-[#f2690d] transition">Restaurant Delivery Fees</Link></li>
             </ul>
           </div>
 

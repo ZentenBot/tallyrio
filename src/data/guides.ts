@@ -511,6 +511,101 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
       },
     ],
   },
+  {
+    slug: "uber-eats-doordash-deliveroo-restaurant-commission-guide-2026",
+    title: "2026 Restaurant Delivery App Fees: Uber Eats, DoorDash, SkipTheDishes, Deliveroo & Deliverect Explained",
+    description:
+      "How much do Uber Eats, DoorDash, SkipTheDishes, Deliveroo, and Just Eat actually charge restaurants in 2026 across the US, UK, Canada & Australia — plus menu markup math and Deliverect ROI.",
+    category: "Restaurant & Delivery",
+    regionTag: "🌎 US · UK · CA · AU",
+    readTime: "6 min read",
+    updatedAt: "December 2026",
+    ctaLabel: "Open Restaurant Delivery Fee Calculator",
+    ctaHref: "/restaurant-delivery",
+    keyTakeaways: [
+      "Standard third-party courier delivery sits at 25%–30% across Uber Eats, DoorDash, SkipTheDishes, Deliveroo, and Just Eat — before in-app promos, packaging, and regional tax on commissions.",
+      "In the UK (+20% VAT), Canada (+5% GST to 14.975% QST/HST, with Nova Scotia at 14% HST and BC capped at 20% commission), and Australia (+10% GST), cash-flow deductions exceed the headline rate.",
+      "Deliverect is POS middleware (flat ~$70–$200+/mo/site, 0% extra commission) that pays for itself by eliminating manual tablet-to-POS re-keying labor and order errors.",
+    ],
+    sections: [
+      {
+        heading: "1. 2026 Delivery App Commission Rates Across US, UK, Canada & Australia",
+        paragraphs: [
+          "Headline commission rates tell only half the story. Depending on your country and province, local fee caps (like British Columbia's permanent 20% delivery cap or NYC/SF local caps) and VAT/GST/HST on platform invoices change your true payout per order:",
+        ],
+        table: {
+          headers: ["Region", "Major Delivery Apps", "Platform Delivery Tier", "Tax / Local Rule (2026)"],
+          rows: [
+            ["🇺🇸 United States", "DoorDash, Uber Eats, Grubhub", "15% – 30% (Basic/Lite to Premier)", "No VAT/GST; 15%–20% caps in select cities"],
+            ["🇬🇧 United Kingdom", "Uber Eats UK, Deliveroo, Just Eat", "25% – 35% + 20% VAT", "20% UK VAT added to commission invoice"],
+            ["🇨🇦 Canada", "SkipTheDishes, Uber Eats, DoorDash", "15% – 30% + GST/HST", "ON 13%, BC 5% (20% cap), QC 14.975%, NS 14%"],
+            ["🇦🇺 Australia", "Uber Eats AU, DoorDash AU", "30% (+10% GST on Uber Eats)", "Menulog exited late 2025; self-delivery 15%–16%"],
+          ],
+        },
+      },
+      {
+        heading: "2. The Break-Even Menu Markup Formula (Why +30% Is Not Enough)",
+        paragraphs: [
+          "A common mistake among restaurant owners is raising delivery menu prices by 30% to offset a 30% commission. Because Uber Eats and DoorDash calculate their 30% cut on the higher listed price, a 30% markup still loses money on every ticket.",
+          "To keep the exact same net payout as an in-store order, divide your target in-store price (plus packaging) by (1 minus your effective commission and ad rate). For a 30% commission with no extra ads, $20 / (1 − 0.30) = $28.57 — a 42.9% markup.",
+        ],
+      },
+      {
+        heading: "3. Deliverect Middleware vs Direct Ordering Savings",
+        paragraphs: [
+          "Deliverect does not reduce Uber Eats or DoorDash commissions — it charges a flat monthly per-location software fee to push all aggregator orders straight into your POS/KDS. If it saves 6 hours/week of manual order re-entry at $18/hr (~$468/mo), a $129/mo subscription nets +$339/mo in labor efficiency.",
+          "Meanwhile, converting just 35% of repeat delivery app customers to your own direct checkout (~2.9% + $0.30 card fee) via bag inserts and loyalty offers commonly saves $25,000–$35,000+ per year on 600 monthly orders.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "shopify-etsy-dropshipping-profit-roas-guide-2026",
+    title: "2026 Dropshipping & Print-on-Demand Profit Guide: True Margins, Break-Even ROAS, UK VAT & Canada HST",
+    description:
+      "How to calculate real dropshipping and Printify/Printful POD profit margins in 2026 after supplier shipping, Meta/TikTok ad CPA, 5% refund buffers, Etsy Offsite Ads, UK VAT, Canada GST/HST & Australia GST.",
+    category: "Dropshipping & POD",
+    regionTag: "🌎 US · UK · CA · AU",
+    readTime: "6 min read",
+    updatedAt: "December 2026",
+    ctaLabel: "Open Dropshipping & POD Calculator",
+    ctaHref: "/dropshipping",
+    keyTakeaways: [
+      "Never price a dropshipping product on 'Retail minus COGS' alone — supplier shipping, payment fees, 5%–8% return/refund reserves, and paid ad CPA determine real profit.",
+      "Always know both your Break-Even ROAS (Retail / Profit Before Ads) and your 20%-Margin Target ROAS before scaling Meta or TikTok ad sets.",
+      "In the UK (20% VAT), Australia (10% GST), and Canadian provinces (5% GST to 14.975% QST), tax-inclusive retail pricing cuts deeply into margins if not modeled upfront.",
+    ],
+    sections: [
+      {
+        heading: "1. Real Dropshipping & POD Fee Comparison (2026)",
+        paragraphs: [
+          "Choosing between Shopify Dropshipping (AliExpress/CJ/Zendrop), Etsy Print-on-Demand (Printify/Printful), TikTok Shop, eBay, and Walmart comes down to trading marketplace fees against paid customer acquisition cost (CPA):",
+        ],
+        table: {
+          headers: ["Channel / Model", "Base Platform & Payment Fees", "Hidden Margin Trap to Model"],
+          rows: [
+            ["Shopify Dropshipping", "2.9% + $0.30 US (2.0% UK / 1.75% AU)", "Meta/TikTok Ad CPA + $39–$100/mo apps"],
+            ["Etsy POD (Printify/Printful)", "6.5% + 3%–4% Payments + $0.20 listing", "12%–15% Etsy Offsite Ads fee on attributed sales"],
+            ["TikTok Shop Dropshipping", "8% US / ~9% UK referral", "10%–20% creator affiliate commissions"],
+            ["eBay / Walmart Marketplace", "13.25% eBay / 15% Walmart", "Promoted listings & return shipping losses"],
+          ],
+        },
+      },
+      {
+        heading: "2. Why UK VAT, Canada GST/HST & Australia GST Catch Sellers Off Guard",
+        paragraphs: [
+          "In the United States, sales tax is added on top at checkout. In the UK (20% VAT) and Australia (10% GST), advertised prices are tax-inclusive — meaning 1/6th (£6.67 on a £40 item) or 1/11th (A$4.00 on a A$44 item) is remitted directly to HMRC or the ATO before you pay Printify, Shopify, or Meta Ads.",
+          "In Canada, provincial rates vary from 5% GST in Alberta and British Columbia to 13% HST in Ontario, 14% HST in Nova Scotia (2025/26 rate), and 14.975% GST+QST in Québec.",
+        ],
+      },
+      {
+        heading: "3. Using Break-Even ROAS & Reverse Pricing to Scale Safely",
+        paragraphs: [
+          "If your product sells for $39.99 and leaves $23.53 after COGS, shipping, fees, and a 5% refund buffer, your Break-Even ROAS is $39.99 / $23.53 = 1.70x. Any ad set performing above 1.70x is cash-flow positive, and hitting ~2.57x delivers a healthy 20% net profit margin.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): EditorialGuide | undefined {

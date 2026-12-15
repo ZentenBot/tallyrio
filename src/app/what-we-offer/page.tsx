@@ -97,6 +97,18 @@ const OFFER_SECTIONS: OfferSection[] = [
         highlights: ["Accurate 2026 platform & Stripe/PayPal fees", "Landed COGS, shipping & return rate", "Side-by-side channel comparison"],
       },
       {
+        name: "Dropshipping & Print-on-Demand Profit Calculator",
+        href: "/dropshipping",
+        summary: "Model true dropshipping & Printify/Printful POD profit across US ($), UK (£ + 20% VAT), and Australia (A$ + 10% GST).",
+        highlights: ["Shopify, Etsy POD, TikTok Shop, eBay & Walmart", "Return/refund buffer & 20% margin target ROAS", "Reverse target-profit pricing mode"],
+      },
+      {
+        name: "Restaurant Delivery Commission & Deliverect ROI",
+        href: "/restaurant-delivery",
+        summary: "Calculate Uber Eats, DoorDash, Grubhub, Deliveroo & Just Eat fees, UK VAT / AU GST impact, Deliverect ROI & menu markup.",
+        highlights: ["US ($), UK (£ + 20% VAT) & Australia (A$ + 10% GST)", "Break-even app menu markup reverse formula", "Direct ordering annual savings estimator"],
+      },
+      {
         name: "AI API Token Cost & SaaS Margin Calculator",
         href: "/ai-cost",
         summary: "Compare monthly LLM API bills across Gemini, GPT-4o, Claude, DeepSeek, and Llama with input/output ratios.",

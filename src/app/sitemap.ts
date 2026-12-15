@@ -21,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/compound-interest`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/tax`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/ecommerce`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${baseUrl}/dropshipping`, lastModified: now, changeFrequency: "weekly", priority: 0.94 },
+    { url: `${baseUrl}/restaurant-delivery`, lastModified: now, changeFrequency: "weekly", priority: 0.94 },
     { url: `${baseUrl}/green`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/ai-cost`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/creator`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
