@@ -68,7 +68,19 @@ export default function DropshippingPage() {
           },
           {
             q: "Can I use this for Etsy Printify or Printful Print-on-Demand?",
-            a: "Yes. Select 'Etsy Print-on-Demand (Printify / Printful)' to automatically apply Etsy's 6.5% transaction fee, regional Etsy Payments fee (3% US/AU or 4% UK), and listing fee on top of your Printify/Printful base and shipping costs.",
+            a: "Yes. Select 'Etsy Print-on-Demand (Printify / Printful)' to automatically apply Etsy's 6.5% transaction fee, regional Etsy Payments fee (3% US/CA/AU or 4% UK), listing fee, and optional 12%/15% Etsy Offsite Ads fee on top of your Printify/Printful base and shipping costs.",
+          },
+          {
+            q: "What is a good net profit margin and ROAS for dropshipping in 2026?",
+            a: "Healthy dropshipping stores target 15% to 30% true net profit margin after COGS, shipping, payment fees, refunds, and ads. Most profitable Meta and TikTok ad accounts aim for a 2.5x–3.5x+ ROAS (comfortably above a 1.6x–2.0x break-even ROAS).",
+          },
+          {
+            q: "When do dropshippers need to register for UK VAT, Australia GST, or Canada GST/HST?",
+            a: "Standard registration thresholds are £90,000 taxable turnover in the UK (note: overseas sellers shipping into the UK or using UK fulfillment may have £0 threshold rules), A$75,000 in Australia, and C$30,000 over four consecutive quarters in Canada (Small Supplier rule). Always verify cross-border marketplace collection rules with a local accountant.",
+          },
+          {
+            q: "AliExpress vs CJdropshipping vs Zendrop: how do supplier shipping fees impact break-even ROAS?",
+            a: "Every extra $3–$5 in supplier shipping directly shrinks your pre-ad profit per order, pushing Break-Even ROAS up from ~1.6x to 2.0x+. Faster US/UK/AU local warehouse shipping (CJ/Zendrop) often costs slightly more per unit but cuts refund/chargeback rates in half.",
           },
         ]}
       />

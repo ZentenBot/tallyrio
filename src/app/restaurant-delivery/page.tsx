@@ -132,8 +132,16 @@ export default function RestaurantDeliveryPage() {
             a: "In the UK, 20% VAT is added to the delivery platform's commission invoice. A 30% commission plus 20% VAT equals 36% of the order value deducted upfront (though VAT-registered restaurants can reclaim input VAT on their VAT return).",
           },
           {
-            q: "How do I calculate the exact menu markup for 30% delivery apps?",
-            a: "Divide your target in-store price by (1 minus the commission rate). For example, to keep $20 after a 30% fee, divide $20 by 0.70 = $28.57 (a 42.9% markup, not 30%).",
+            q: "How much should I mark up my DoorDash, Uber Eats, or Deliveroo menu prices?",
+            a: "Divide your target in-store price by (1 minus the total commission rate). For a 30% commission, $20 / (1 − 0.30) = $28.57 — a 42.9% markup, not 30%. In the UK (30% + 20% VAT = 36% cash impact), break-even markup is even higher (~56%) unless input VAT is reclaimed.",
+          },
+          {
+            q: "DoorDash vs Uber Eats vs Grubhub: which charges less for pickup orders in 2026?",
+            a: "In the US, DoorDash charges a flat 6% commission on pickup orders across Basic, Plus, and Premier tiers. Uber Eats charges 7% for pickup when in-store menu pricing is validated (or 10% if marked up), while Grubhub pickup typically runs ~10% plus processing.",
+          },
+          {
+            q: "Deliverect vs Otter vs Chowly: is POS middleware worth it for small restaurants?",
+            a: "Deliverect, Otter, and Chowly all charge flat monthly per-location fees (~$70–$200+/mo) rather than taking a percentage of sales. If your kitchen processes 150+ weekly app orders across 2–3 tablets, eliminating manual POS re-keying typically saves 5–10 staff hours/week—easily paying back the monthly fee.",
           },
         ]}
       />
