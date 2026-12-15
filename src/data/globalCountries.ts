@@ -29,10 +29,10 @@ export const GLOBAL_COUNTRIES: GlobalCountryConfig[] = [
     defaultIncome: 75000,
     defaultExpenses: 8000,
     taxYearLabel: "2026/27 HMRC Tax Year",
-    headline: "UK Self-Employed & Sole Trader Tax Calculator (GBP £)",
-    headlineFr: "Calculateur d'Impôts Indépendant Royaume-Uni (GBP £)",
+    headline: "Take Home Pay Calculator UK — Salary After Tax & Self-Employed (2026/27)",
+    headlineFr: "Calculateur Salaire Net & Impôts Royaume-Uni (GBP £)",
     shortDesc:
-      "Calculate UK Income Tax (20% / 40% / 45%), £12,570 Personal Allowance, Class 4 National Insurance (6% / 2%), and monthly take-home pay.",
+      "Free UK take home pay calculator for 2026/27 HMRC rules. Calculate salary after tax, £12,570 Personal Allowance, Class 1 & Class 4 National Insurance, PAYE & self-employed net pay.",
     shortDescFr:
       "Calculez l'impôt sur le revenu UK, l'abattement personnel de 12 570 £, la National Insurance Classe 4 et votre revenu net mensuel.",
     regions: [
@@ -56,10 +56,10 @@ export const GLOBAL_COUNTRIES: GlobalCountryConfig[] = [
     defaultIncome: 95000,
     defaultExpenses: 12000,
     taxYearLabel: "2026 CRA / Revenu Québec",
-    headline: "Canada Freelance & Self-Employed Tax Calculator (CAD C$)",
-    headlineFr: "Calculateur d'Impôts Travailleur Autonome Canada & Québec (CAD C$)",
+    headline: "Income Tax & Paycheck Calculator Canada — Take Home Pay (2026)",
+    headlineFr: "Calculateur d'Impôts & Salaire Net Canada / Québec (CAD C$)",
     shortDesc:
-      "Estimate Federal CRA tax, Provincial tax (Ontario, Quebec, BC, Alberta), and self-employed CPP/QPP contributions in English or French.",
+      "Free Canada income tax and paycheck calculator for 2026. Estimate Federal CRA tax, Ontario, Québec, BC & Alberta provincial tax, CPP/QPP, EI, and take home pay.",
     shortDescFr:
       "Estimez l'impôt fédéral (ARC), l'impôt provincial (Québec, Ontario, C.-B., Alberta) et les cotisations RRQ/RPC pour travailleurs autonomes.",
     regions: [
@@ -84,10 +84,10 @@ export const GLOBAL_COUNTRIES: GlobalCountryConfig[] = [
     defaultIncome: 110000,
     defaultExpenses: 12000,
     taxYearLabel: "2026–27 ATO Stage 3 Rates",
-    headline: "Australia Sole Trader Tax, Medicare & Super Calculator (AUD A$)",
-    headlineFr: "Calculateur d'Impôts Indépendant Australie & Superannuation (AUD A$)",
+    headline: "Tax Calculator Australia & Pay Calculator — Take Home Pay (2026–27)",
+    headlineFr: "Calculateur d'Impôts & Salaire Net Australie (AUD A$)",
     shortDesc:
-      "Calculate Australian resident income tax (Stage 3 brackets), A$18,200 tax-free threshold, 2% Medicare Levy, and 12% Superannuation Guarantee.",
+      "Free Australia pay calculator and income tax calculator using 2026–27 ATO Stage 3 tax brackets, A$18,200 tax-free threshold, 2% Medicare Levy, and 12% Superannuation.",
     shortDescFr:
       "Calculez l'impôt sur le revenu australien (tranches Stage 3), le seuil exonéré de 18 200 A$, la taxe Medicare de 2% et la Superannuation (12%).",
     regions: [

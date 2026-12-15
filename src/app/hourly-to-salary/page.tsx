@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import HourlyToSalaryCalculator from "@/components/calculators/HourlyToSalaryCalculator";
 import AdSlot from "@/components/AdSlot";
 import EditorialSection from "@/components/EditorialSection";
@@ -29,6 +30,21 @@ export default function HourlyToSalaryPage() {
       <AdSlot slotId="hourly-top" format="horizontal" />
       <HourlyToSalaryCalculator />
       <AdSlot slotId="hourly-mid" format="in-article" />
+
+      <section className="my-8 rounded-xl border border-[#dee2e6] bg-white p-5">
+        <h2 className="text-base font-bold text-[#2c3e50]">Popular US Hourly-to-Annual Salary Breakdowns (2026)</h2>
+        <div className="mt-3 flex flex-wrap gap-2 text-xs">
+          {[15, 20, 25, 30, 35, 40].map((rate) => (
+            <Link
+              key={rate}
+              href={`/hourly-to-salary/${rate}-an-hour`}
+              className="rounded border border-[#1b809e]/40 bg-[#f3f9fb] px-3 py-1.5 font-bold text-[#1b809e] hover:bg-[#1b809e] hover:text-white transition"
+            >
+              ${rate} an hour is how much a year?
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <EditorialSection
         title="Hourly to Salary After Tax Calculator (2026)"

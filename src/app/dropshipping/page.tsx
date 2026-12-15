@@ -5,18 +5,19 @@ import EditorialSection from "@/components/EditorialSection";
 import PageHeader from "@/components/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Dropshipping & Etsy POD Profit Calculator (2026) — Break-Even ROAS, UK VAT & Canada HST",
+  title: "Break-Even ROAS Calculator & Dropshipping / Etsy POD Profit Calculator (2026)",
   description:
-    "Free 2026 dropshipping profit margin & break-even ROAS calculator for Shopify (AliExpress/CJ/Zendrop), Etsy Printify/Printful POD (with Offsite Ads), TikTok Shop, eBay & Walmart across US ($), UK (£ + 20% VAT), Canada (C$ + GST/HST), and Australia (A$ + 10% GST).",
+    "Free 2026 break-even ROAS calculator and dropshipping profit margin tool for Shopify, Etsy Printify/Printful POD (with Offsite Ads), TikTok Shop, eBay & Walmart across US ($), UK (£ + 20% VAT), Canada (C$ + GST/HST), and Australia (A$ + 10% GST).",
   keywords: [
+    "break even roas calculator",
+    "break even roas calculator dropshipping",
     "dropshipping profit calculator",
     "shopify dropshipping profit calculator",
+    "etsy fee calculator",
     "etsy printify profit calculator",
-    "break even roas calculator dropshipping",
     "dropshipping calculator uk vat",
     "dropshipping profit calculator australia gst",
     "dropshipping profit calculator canada hst",
-    "etsy offsite ads fee calculator",
   ],
   alternates: { canonical: "/dropshipping" },
 };

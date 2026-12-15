@@ -117,9 +117,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  const ukPlainAfterTaxPages: MetadataRoute.Sitemap = [30000, 35000, 40000, 50000, 60000].map((amt) => ({
+    url: `${baseUrl}/uk/${amt}-after-tax`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.9,
+  }));
+
+  const usHourlyPages: MetadataRoute.Sitemap = [15, 20, 25, 30, 35, 40].map((rate) => ({
+    url: `${baseUrl}/hourly-to-salary/${rate}-an-hour`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.9,
+  }));
+
   return [
     ...corePages,
     ...globalPages,
+    ...ukPlainAfterTaxPages,
+    ...usHourlyPages,
     ...comparePages,
     ...frenchPages,
     ...spanishPages,

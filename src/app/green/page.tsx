@@ -5,9 +5,16 @@ import EditorialSection from "@/components/EditorialSection";
 import PageHeader from "@/components/PageHeader";
 
 export const metadata: Metadata = {
-  title: "US Solar Panel ROI & EV vs Gas Savings Calculator (50 States)",
+  title: "EV Savings Calculator & Solar Payback Calculator (2026 — All 50 US States)",
   description:
-    "Calculate home solar panel payback period with the 30% Federal Tax Credit (ITC) and compare 5-year EV vs gas driving costs using real US state utility and gas rates.",
+    "Free EV savings calculator and solar payback calculator for 2026. Compare 5-year electric vehicle vs gas savings and home solar ROI with the 30% Federal Tax Credit across all 50 US states.",
+  keywords: [
+    "ev savings calculator",
+    "solar payback calculator",
+    "solar panel roi calculator",
+    "electric car vs gas savings calculator",
+  ],
+  alternates: { canonical: "/green" },
 };
 
 export default function GreenPage() {
@@ -17,7 +24,7 @@ export default function GreenPage() {
         eyebrowEn="Green Energy & Mobility Suite"
         eyebrowFr="Énergie Solaire & Véhicules Électriques"
         eyebrowEs="Energía Solar y Autos Eléctricos"
-        titleEn="US Solar Panel ROI & EV vs Gas Savings Calculator"
+        titleEn="EV Savings Calculator & Solar Payback ROI (50 US States)"
         titleFr="Calculateur Rentabilité Solaire & VE vs Essence"
         titleEs="Calculadora de Paneles Solares y Auto Eléctrico vs Gasolina (USA)"
         descEn="Pre-loaded with all 50 US states' average electricity rates, gas prices, peak sun hours, state solar rebates, and the 30% Federal Clean Energy Credit."

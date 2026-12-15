@@ -81,8 +81,17 @@ export default async function GlobalCountryPage({
 
       {cfg.slug === "uk" && (
         <section className="sat-card my-8 p-6">
-          <h2 className="text-base font-bold text-[#2c3e50]">Popular London &amp; UK Salary After-Tax Breakdowns</h2>
+          <h2 className="text-base font-bold text-[#2c3e50]">Popular UK After-Tax Salary Breakdowns (2026/27)</h2>
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
+            {[30000, 35000, 40000, 50000, 60000].map((amt) => (
+              <Link
+                key={`uk-plain-${amt}`}
+                href={`/uk/${amt}-after-tax`}
+                className="rounded border border-[#1b809e]/40 bg-[#f3f9fb] px-3 py-1.5 font-bold text-[#1b809e] hover:bg-[#1b809e] hover:text-white transition"
+              >
+                {amt} after tax UK
+              </Link>
+            ))}
             {[35000, 45000, 55000, 65000, 80000, 100000, 125000].map((amt) => (
               <Link
                 key={amt}

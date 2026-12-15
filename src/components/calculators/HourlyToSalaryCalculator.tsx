@@ -9,8 +9,8 @@ import CalculatorToolbar from "@/components/CalculatorToolbar";
 
 const QUICK_HOURLY_RATES = [18, 20, 25, 30, 35, 40, 50, 60, 75, 100];
 
-export default function HourlyToSalaryCalculator() {
-  const [hourlyRate, setHourlyRate] = useState(35);
+export default function HourlyToSalaryCalculator({ initialHourlyRate = 35 }: { initialHourlyRate?: number } = {}) {
+  const [hourlyRate, setHourlyRate] = useState(initialHourlyRate);
   const [hoursPerWeek, setHoursPerWeek] = useState(40);
   const [overtimeHours, setOvertimeHours] = useState(0);
   const [weeksPerYear, setWeeksPerYear] = useState(52);

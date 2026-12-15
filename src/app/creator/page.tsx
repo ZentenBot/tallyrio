@@ -5,9 +5,17 @@ import EditorialSection from "@/components/EditorialSection";
 import PageHeader from "@/components/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Creator Earnings, Sponsorship Rate & Net Tax Calculator (YouTube, TikTok, Substack)",
+  title: "YouTube Money Calculator & TikTok Money Calculator (2026 RPM & Sponsor Rates)",
   description:
-    "Calculate realistic monthly and annual creator income by platform and niche RPM, estimate brand sponsorship rates, and plan your after-tax take-home pay.",
+    "Free YouTube money calculator and TikTok money calculator for 2026. Check how much YouTube pays per 1,000 views by niche RPM, estimate brand sponsorship rates, and calculate after-tax creator income.",
+  keywords: [
+    "youtube money calculator",
+    "tiktok money calculator",
+    "how much does youtube pay per 1000 views",
+    "youtube rpm calculator",
+    "creator earnings calculator",
+  ],
+  alternates: { canonical: "/creator" },
 };
 
 export default function CreatorPage() {
@@ -17,7 +25,7 @@ export default function CreatorPage() {
         eyebrowEn="Creator Economy Suite"
         eyebrowFr="Économie des Créateurs"
         eyebrowEs="Economía de Creadores"
-        titleEn="Creator Earnings, Sponsor Rate & Net Tax Calculator"
+        titleEn="YouTube Money Calculator & TikTok Earnings Estimator (2026)"
         titleFr="Calculateur de Revenus Créateurs, Sponsors & Impôts"
         titleEs="Calculadora de Ingresos de Creadores, Patrocinios e Impuestos"
         descEn="Model realistic Tier-1 AdSense/platform payouts, brand sponsorship pricing, and tax reserves across YouTube Long-Form, Shorts, TikTok, Instagram Reels, and Substack."
