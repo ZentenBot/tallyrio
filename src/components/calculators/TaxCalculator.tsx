@@ -128,6 +128,30 @@ export default function TaxCalculator({ initialStateSlug = "california" }: { ini
   const incomeMeta = US_INCOME_TYPES.find((i) => i.id === incomeType) || US_INCOME_TYPES[0];
   const rawAnnualInput = inputAmount * PERIOD_DIVISORS[inputPeriod].div;
 
+  const handleInputPeriodChange = (nextPeriod: PeriodKey) => {
+    if (nextPeriod === inputPeriod) return;
+    const nextAmt = Math.round(rawAnnualInput / PERIOD_DIVISORS[nextPeriod].div);
+    setInputPeriod(nextPeriod);
+    setInputAmount(nextAmt);
+  };
+
+  const sliderCfg = useMemo(() => {
+    switch (inputPeriod) {
+      case "month":
+        return { min: 1000, max: 30000, step: 100 };
+      case "biweekly":
+        return { min: 500, max: 15000, step: 50 };
+      case "week":
+        return { min: 250, max: 7500, step: 25 };
+      case "day":
+        return { min: 50, max: 1500, step: 10 };
+      case "hour":
+        return { min: 10, max: 200, step: 1 };
+      default:
+        return { min: 20000, max: 350000, step: 2500 };
+    }
+  }, [inputPeriod]);
+
   const annualGross = useMemo(() => {
     if (!reverseMode) return rawAnnualInput;
     const exp = incomeType === "w2" ? 0 : expenses;
@@ -239,13 +263,31 @@ export default function TaxCalculator({ initialStateSlug = "california" }: { ini
               </label>
               <select
                 value={inputPeriod}
-                onChange={(e) => setInputPeriod(e.target.value as PeriodKey)}
+                onChange={(e) => handleInputPeriodChange(e.target.value as PeriodKey)}
                 className="rounded border border-[#dee2e6] bg-[#f3f7fb] px-2 py-1 text-xs font-semibold text-[#1b809e] focus:outline-none"
               >
                 {Object.entries(PERIOD_DIVISORS).map(([k, v]) => (
                   <option key={k} value={k}>{v.label}</option>
                 ))}
               </select>
+            </div>
+
+            {/* Quick Annual / Monthly / Biweekly / Hourly Switcher */}
+            <div className="grid grid-cols-4 gap-1 rounded-md bg-[#eff3f7] p-1" role="group" aria-label="Income frequency">
+              {(["year", "month", "biweekly", "hour"] as PeriodKey[]).map((pKey) => (
+                <button
+                  key={pKey}
+                  type="button"
+                  onClick={() => handleInputPeriodChange(pKey)}
+                  className={`rounded px-1.5 py-1 text-[11px] font-bold transition ${
+                    inputPeriod === pKey
+                      ? "bg-[#1b809e] text-white shadow-xs"
+                      : "text-[#5a6272] hover:text-[#2c3e50]"
+                  }`}
+                >
+                  {pKey === "year" ? "Annual" : pKey === "month" ? "Monthly" : pKey === "biweekly" ? "Biweekly" : "Hourly"}
+                </button>
+              ))}
             </div>
 
             <div className="flex overflow-hidden rounded-md border border-[#ced4da] bg-white focus-within:border-[#1b809e] focus-within:ring-1 focus-within:ring-[#1b809e]">
@@ -260,17 +302,27 @@ export default function TaxCalculator({ initialStateSlug = "california" }: { ini
                 onChange={(e) => setInputAmount(Math.max(0, Number(e.target.value)))}
                 className="w-full px-3 py-2 text-sm font-bold text-[#2c3e50] focus:outline-none"
               />
+              <span className="flex items-center border-l border-[#dee2e6] bg-[#f8fafc] px-2.5 text-[11px] font-semibold text-[#5a6272]">
+                /{PERIOD_DIVISORS[inputPeriod].short.toLowerCase()}
+              </span>
             </div>
 
             <input
               type="range"
-              min={inputPeriod === "year" ? 20000 : 1000}
-              max={inputPeriod === "year" ? 350000 : 30000}
-              step={inputPeriod === "year" ? 2500 : 250}
-              value={inputAmount}
+              min={sliderCfg.min}
+              max={sliderCfg.max}
+              step={sliderCfg.step}
+              value={Math.min(sliderCfg.max, Math.max(sliderCfg.min, inputAmount))}
               onChange={(e) => setInputAmount(Number(e.target.value))}
               className="w-full"
             />
+
+            {inputPeriod !== "year" && (
+              <p className="text-[11px] text-[#5a6272]">
+                Annualized for 2026 tax brackets:{" "}
+                <strong className="text-[#2c3e50]">${Math.round(rawAnnualInput).toLocaleString("en-US")}/yr</strong>
+              </p>
+            )}
           </div>
 
           {/* State Selector */}

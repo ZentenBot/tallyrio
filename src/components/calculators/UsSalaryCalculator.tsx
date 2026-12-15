@@ -109,6 +109,31 @@ export default function UsSalaryCalculator({
   const stateA = useMemo(() => US_STATES.find((s) => s.slug === stateSlug) || US_STATES[0], [stateSlug]);
   const rawAnnualInput = inputAmount * periodDivisors[inputPeriod].div;
 
+  const handleInputPeriodChange = (nextPeriod: PeriodKey) => {
+    if (nextPeriod === inputPeriod) return;
+    const nextAmt = Math.round(rawAnnualInput / periodDivisors[nextPeriod].div);
+    setInputPeriod(nextPeriod);
+    setInputAmount(nextAmt);
+  };
+
+  const sliderCfg = useMemo(() => {
+    switch (inputPeriod) {
+      case "month":
+        return { min: 1000, max: 25000, step: 100 };
+      case "semimonthly":
+      case "biweekly":
+        return { min: 500, max: 12500, step: 50 };
+      case "week":
+        return { min: 250, max: 6000, step: 25 };
+      case "day":
+        return { min: 50, max: 1200, step: 10 };
+      case "hour":
+        return { min: 10, max: 150, step: 1 };
+      default:
+        return { min: 20000, max: 300000, step: 2500 };
+    }
+  }, [inputPeriod]);
+
   const baseAnnualSalary = useMemo(() => {
     if (!reverseMode) return rawAnnualInput;
     let lo = rawAnnualInput;
@@ -190,13 +215,31 @@ export default function UsSalaryCalculator({
             </label>
             <select
               value={inputPeriod}
-              onChange={(e) => setInputPeriod(e.target.value as PeriodKey)}
+              onChange={(e) => handleInputPeriodChange(e.target.value as PeriodKey)}
               className="rounded border border-[#dee2e6] bg-[#f3f7fb] px-2 py-1 text-xs font-semibold text-[#1b809e]"
             >
               {Object.entries(periodDivisors).map(([k, v]) => (
                 <option key={k} value={k}>{v.label}</option>
               ))}
             </select>
+          </div>
+
+          {/* Quick Annual / Monthly / Biweekly / Hourly Switcher */}
+          <div className="grid grid-cols-4 gap-1 rounded-md bg-[#eff3f7] p-1" role="group" aria-label="Salary pay frequency">
+            {(["year", "month", "biweekly", "hour"] as PeriodKey[]).map((pKey) => (
+              <button
+                key={pKey}
+                type="button"
+                onClick={() => handleInputPeriodChange(pKey)}
+                className={`rounded px-1.5 py-1 text-[11px] font-bold transition ${
+                  inputPeriod === pKey
+                    ? "bg-[#1b809e] text-white shadow-xs"
+                    : "text-[#5a6272] hover:text-[#2c3e50]"
+                }`}
+              >
+                {pKey === "year" ? "Annual" : pKey === "month" ? "Monthly" : pKey === "biweekly" ? "Biweekly" : "Hourly"}
+              </button>
+            ))}
           </div>
 
           <div className="flex overflow-hidden rounded-md border border-[#ced4da] bg-white focus-within:border-[#1b809e] focus-within:ring-1 focus-within:ring-[#1b809e]">
@@ -211,17 +254,27 @@ export default function UsSalaryCalculator({
               onChange={(e) => setInputAmount(Math.max(0, Number(e.target.value)))}
               className="w-full px-3 py-2 text-sm font-bold text-[#2c3e50] focus:outline-none"
             />
+            <span className="flex items-center border-l border-[#dee2e6] bg-[#f8fafc] px-2.5 text-[11px] font-semibold text-[#5a6272]">
+              /{periodDivisors[inputPeriod].short.toLowerCase()}
+            </span>
           </div>
 
           <input
             type="range"
-            min={inputPeriod === "year" ? 20000 : inputPeriod === "hour" ? 10 : 1000}
-            max={inputPeriod === "year" ? 300000 : inputPeriod === "hour" ? 150 : 25000}
-            step={inputPeriod === "year" ? 2500 : inputPeriod === "hour" ? 1 : 250}
-            value={inputAmount}
+            min={sliderCfg.min}
+            max={sliderCfg.max}
+            step={sliderCfg.step}
+            value={Math.min(sliderCfg.max, Math.max(sliderCfg.min, inputAmount))}
             onChange={(e) => setInputAmount(Number(e.target.value))}
             className="w-full"
           />
+
+          {inputPeriod !== "year" && (
+            <p className="text-[11px] text-[#5a6272]">
+              Annualized for 2026 tax brackets:{" "}
+              <strong className="text-[#2c3e50]">${Math.round(rawAnnualInput).toLocaleString("en-US")}/yr</strong>
+            </p>
+          )}
         </div>
 
         {/* State Selector */}

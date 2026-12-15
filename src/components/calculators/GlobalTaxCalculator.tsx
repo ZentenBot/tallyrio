@@ -7,15 +7,33 @@ import DonutChart from "@/components/DonutChart";
 import CalculatorToolbar from "@/components/CalculatorToolbar";
 import { useI18n } from "@/context/I18nContext";
 
-type PeriodKey = "year" | "month" | "biweekly" | "week";
+type PeriodKey = "year" | "month" | "biweekly" | "week" | "hour";
 type GlobalIncomeMode = "salaried" | "contractor" | "business";
 
-const PERIODS: Record<PeriodKey, { label: string; div: number }> = {
-  year: { label: "Year", div: 1 },
-  month: { label: "Month", div: 12 },
-  biweekly: { label: "Biweekly", div: 26 },
-  week: { label: "Week", div: 52 },
+const PERIODS: Record<PeriodKey, { label: string; labelFr: string; short: string; div: number }> = {
+  year: { label: "Year", labelFr: "An", short: "Annual", div: 1 },
+  month: { label: "Month", labelFr: "Mois", short: "Monthly", div: 12 },
+  biweekly: { label: "Biweekly", labelFr: "2 sem.", short: "Biweekly", div: 26 },
+  week: { label: "Week", labelFr: "Semaine", short: "Weekly", div: 52 },
+  hour: { label: "Hour", labelFr: "Heure", short: "Hourly", div: 2080 },
 };
+
+const INPUT_PERIOD_BTNS: PeriodKey[] = ["year", "month", "biweekly", "hour"];
+
+function getSliderRange(p: PeriodKey) {
+  switch (p) {
+    case "month":
+      return { min: 1000, max: 30000, step: 100 };
+    case "biweekly":
+      return { min: 500, max: 15000, step: 50 };
+    case "week":
+      return { min: 250, max: 7500, step: 25 };
+    case "hour":
+      return { min: 10, max: 200, step: 1 };
+    default:
+      return { min: 20000, max: 350000, step: 2500 };
+  }
+}
 
 const COUNTRY_MODES: Record<
   GlobalCountrySlug,
@@ -158,11 +176,22 @@ export default function GlobalTaxCalculator({
 }) {
   const { lang } = useI18n();
   const [mode, setMode] = useState<GlobalIncomeMode>("salaried");
-  const [gross, setGross] = useState(initialGross ?? country.defaultIncome);
+  const [inputPeriod, setInputPeriod] = useState<PeriodKey>("year");
+  const [inputAmount, setInputAmount] = useState(initialGross ?? country.defaultIncome);
   const [expenses, setExpenses] = useState(country.defaultExpenses);
   const [regionId, setRegionId] = useState(initialRegionId || country.regions?.[0]?.id || "");
   const [activeTab, setActiveTab] = useState<"summary" | "breakdown">("summary");
   const [period, setPeriod] = useState<PeriodKey>("month");
+
+  const gross = Math.max(0, inputAmount * PERIODS[inputPeriod].div);
+  const sliderCfg = getSliderRange(inputPeriod);
+
+  const handleInputPeriodChange = (nextPeriod: PeriodKey) => {
+    if (nextPeriod === inputPeriod) return;
+    const nextAmt = Math.round(gross / PERIODS[nextPeriod].div);
+    setInputPeriod(nextPeriod);
+    setInputAmount(nextAmt);
+  };
 
   const modes = COUNTRY_MODES[country.slug];
   const activeMode = modes.find((m) => m.id === mode) || modes[0];
@@ -224,22 +253,66 @@ export default function GlobalTaxCalculator({
         </div>
 
         <div className="rounded-lg border border-[#dee2e6] bg-white p-3.5 space-y-2.5">
-          <div className="flex justify-between text-xs font-bold text-[#2c3e50]">
-            <label>{lang === "fr" ? "Revenu Annuel Brut" : "Annual Gross Income"}</label>
-            <span className="text-[#1b809e]">{cur}{gross.toLocaleString()}</span>
+          <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#2c3e50]">
+            <label htmlFor="global-gross-input">
+              {lang === "fr" ? "Revenu Brut" : "Enter Gross Income"}
+            </label>
+            <span className="text-[#1b809e]">
+              {cur}{Math.round(gross).toLocaleString()}/{lang === "fr" ? "an" : "yr"}
+            </span>
           </div>
-          <div className="flex overflow-hidden rounded-md border border-[#ced4da] bg-white">
+
+          {/* Quick Annual / Monthly / Biweekly / Hourly Switcher */}
+          <div className="grid grid-cols-4 gap-1 rounded-md bg-[#eff3f7] p-1" role="group" aria-label="Pay frequency">
+            {INPUT_PERIOD_BTNS.map((pKey) => (
+              <button
+                key={pKey}
+                type="button"
+                onClick={() => handleInputPeriodChange(pKey)}
+                className={`rounded px-1.5 py-1 text-[11px] font-bold transition ${
+                  inputPeriod === pKey
+                    ? "bg-[#1b809e] text-white shadow-xs"
+                    : "text-[#5a6272] hover:text-[#2c3e50]"
+                }`}
+              >
+                {lang === "fr" ? PERIODS[pKey].labelFr : PERIODS[pKey].short}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex overflow-hidden rounded-md border border-[#ced4da] bg-white focus-within:border-[#1b809e] focus-within:ring-1 focus-within:ring-[#1b809e]">
             <span className="flex items-center border-r border-[#dee2e6] bg-[#f3f7fb] px-3 text-xs font-bold text-[#5a6272]">
               {country.currencyCode}
             </span>
             <input
+              id="global-gross-input"
               type="number"
-              value={gross}
-              onChange={(e) => setGross(Math.max(0, Number(e.target.value)))}
+              min={0}
+              value={inputAmount}
+              onChange={(e) => setInputAmount(Math.max(0, Number(e.target.value)))}
               className="w-full px-3 py-2 text-sm font-bold text-[#2c3e50] focus:outline-none"
             />
+            <span className="flex items-center border-l border-[#dee2e6] bg-[#f8fafc] px-2.5 text-[11px] font-semibold text-[#5a6272]">
+              /{lang === "fr" ? PERIODS[inputPeriod].labelFr.toLowerCase() : PERIODS[inputPeriod].label.toLowerCase()}
+            </span>
           </div>
-          <input type="range" min={20000} max={350000} step={2500} value={gross} onChange={(e) => setGross(Number(e.target.value))} className="w-full" />
+          <input
+            type="range"
+            min={sliderCfg.min}
+            max={sliderCfg.max}
+            step={sliderCfg.step}
+            value={Math.min(sliderCfg.max, Math.max(sliderCfg.min, inputAmount))}
+            onChange={(e) => setInputAmount(Number(e.target.value))}
+            className="w-full"
+          />
+          {inputPeriod !== "year" && (
+            <p className="text-[11px] text-[#5a6272]">
+              {lang === "fr" ? "Équivalent annuel :" : "Annualized for tax brackets:"}{" "}
+              <strong className="text-[#2c3e50]">
+                {cur}{Math.round(gross).toLocaleString("en-US")}/{lang === "fr" ? "an" : "yr"}
+              </strong>
+            </p>
+          )}
         </div>
 
         {mode !== "salaried" && (
