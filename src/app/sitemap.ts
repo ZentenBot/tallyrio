@@ -12,7 +12,7 @@ import {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tallyrio.com";
-  const now = new Date();
+  const now = new Date("2026-12-16T00:00:00.000Z");
 
   const corePages: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/`, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
@@ -50,8 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const guidePages: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/guides`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${baseUrl}/guides`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     ...EDITORIAL_GUIDES.map((g) => ({
       url: `${baseUrl}/guides/${g.slug}`,
       lastModified: now,

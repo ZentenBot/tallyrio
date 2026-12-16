@@ -23,6 +23,17 @@ export async function generateMetadata({
   return {
     title: cfg.headline,
     description: cfg.shortDesc,
+    alternates: {
+      canonical: `/global/${cfg.slug}`,
+      ...(cfg.slug === "canada"
+        ? {
+            languages: {
+              en: "/global/canada",
+              fr: "/fr/impot-canada",
+            },
+          }
+        : {}),
+    },
   };
 }
 

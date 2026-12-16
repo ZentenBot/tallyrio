@@ -24,6 +24,9 @@ export async function generateMetadata({
     description: `Calculate ${st.name} (${st.abbr}) self-employment tax, federal income tax, ${
       st.hasNoIncomeTax ? "0% state income tax" : `${st.stateIncomeTaxRate}% state tax`
     }, and quarterly IRS payments. Compare ${st.name} against any US state side-by-side.`,
+    alternates: {
+      canonical: `/tax/${st.slug}`,
+    },
   };
 }
 

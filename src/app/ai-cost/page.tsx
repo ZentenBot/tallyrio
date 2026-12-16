@@ -5,9 +5,10 @@ import EditorialSection from "@/components/EditorialSection";
 import PageHeader from "@/components/PageHeader";
 
 export const metadata: Metadata = {
-  title: "AI API Token Cost & Automation ROI Calculator (OpenAI, Gemini, Claude)",
+  title: "AI API Token Cost & Automation ROI Calculator",
   description:
-    "Compare monthly and annual LLM API costs across Gemini 2.5, GPT-5, Claude Sonnet 4.5, DeepSeek R1, and Llama 4 Maverick — plus calculate AI vs human labor ROI.",
+    "Compare monthly LLM API costs across Gemini 2.5, GPT-5, Claude 4.5, DeepSeek R1, and Llama 4, plus calculate AI vs human labor ROI.",
+  alternates: { canonical: "/ai-cost" },
 };
 
 export default function AiCostPage() {

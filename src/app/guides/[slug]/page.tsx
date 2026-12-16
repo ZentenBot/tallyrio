@@ -19,6 +19,9 @@ export async function generateMetadata({
   return {
     title: guide.title,
     description: guide.description,
+    alternates: {
+      canonical: `/guides/${guide.slug}`,
+    },
     openGraph: {
       type: "article",
       title: guide.title,
@@ -42,6 +45,8 @@ export default async function GuideArticlePage({
     "@type": "Article",
     headline: guide.title,
     description: guide.description,
+    datePublished: "2026-12-01",
+    dateModified: "2026-12-16",
     author: { "@type": "Organization", name: "TallyRio Editorial Team" },
     publisher: { "@type": "Organization", name: "TallyRio", url: siteUrl },
     mainEntityOfPage: `${siteUrl}/guides/${guide.slug}`,

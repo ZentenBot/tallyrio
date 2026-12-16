@@ -19,11 +19,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tallyrio.com";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "TallyRio — Smart US & Global Financial, Tax, E-Commerce & AI Calculators",
+    default: "TallyRio — Free US & Global Tax, Salary & ROI Calculators",
     template: "%s | TallyRio",
   },
   description:
-    "Free, 100% private browser-based calculators for US 1099 freelance taxes (50 states), e-commerce profit margins, EV & solar ROI, AI API token costs, and creator earnings.",
+    "Free, private US & global calculators for 1099 freelance tax, W-2 salary, e-commerce margins, solar/EV ROI, and AI API token costs.",
   keywords: [
     "US freelance tax calculator",
     "1099 tax calculator by state",
